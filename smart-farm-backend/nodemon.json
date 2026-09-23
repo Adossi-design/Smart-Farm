@@ -1,5 +1,0 @@
-{
-  "watch": ["server.js", "routes", "controllers", "models", "middleware", "config"],
-  "ext": "js,json",
-  "ignore": ["database.sqlite", "database.sqlite-journal", "uploads/**"]
-}
