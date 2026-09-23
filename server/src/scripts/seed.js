@@ -1,9 +1,5 @@
-// Fills the database with demo sellers, listings, order history, reviews and chats (see src/seed/demo.js).
-// Safe to re-run: demo accounts and listings are refreshed in place, and history is only added once.
-// Accounts you create yourself are never touched.
-// Usage: npm run seed
-//   Locally the demo password is "demo-password" unless SEED_PASSWORD is set.
-//   Against a production database, SEED_PASSWORD (12+ characters) is required.
+// npm run seed: adds or refreshes the demo data in src/seed/demo.js; accounts people create are never touched.
+// The demo password is SEED_PASSWORD, or "demo-password" outside production.
 import { config } from '../config.js';
 import { sequelize } from '../db.js';
 import { migrate } from '../migrate.js';

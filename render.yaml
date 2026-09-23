@@ -1,6 +1,5 @@
-# Render Blueprint: the whole app (website, API and live chat) as one web service, plus a Postgres database.
-# In Render: New → Blueprint → pick this repository and branch. You'll be asked for the values marked sync: false.
-# Frankfurt is the Render region closest to Chad.
+# The whole app (website, API and live chat) as one Render web service, plus a Postgres database.
+# Frankfurt is the closest Render region to Africa. Setup steps are in the README.
 
 services:
   - type: web

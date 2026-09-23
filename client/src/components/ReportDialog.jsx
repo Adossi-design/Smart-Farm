@@ -21,7 +21,7 @@ export default function ReportButton({ targetType, targetId, label = 'Report' })
   const submit = useMutation({
     mutationFn: () => api('/api/reports', { method: 'POST', body: { targetType, targetId, reason, details } }),
     onSuccess: () => {
-      toast.success('Thanks. Our team will review your report.');
+      toast.success('Thanks. An admin will review your report.');
       setOpen(false);
       setReason('');
       setDetails('');

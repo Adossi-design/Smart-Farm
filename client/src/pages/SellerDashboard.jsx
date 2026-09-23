@@ -336,7 +336,7 @@ function ListingsTab() {
                 </p>
               </div>
               {removed ? (
-                <p className="w-full text-xs text-sage-500 sm:w-56">Taken down by our team. Contact support if you think this is a mistake.</p>
+                <p className="w-full text-xs text-sage-500 sm:w-56">An admin removed this listing, so buyers can no longer see it.</p>
               ) : (
                 <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
                   <StockEditor product={product} />

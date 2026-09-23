@@ -296,10 +296,10 @@ export default function ListingForm() {
             <p className="relative flex items-center gap-2 font-semibold text-leaf-900">
               <Lightbulb className="h-4 w-4" aria-hidden /> Tips for a great listing
             </p>
-            <ul className="relative mt-3 space-y-2 text-sm text-leaf-900/80">
-              <li>• Photograph the real product in daylight.</li>
-              <li>• Say when it was harvested or made.</li>
-              <li>• Keep stock accurate so orders never fail.</li>
+            <ul className="relative mt-3 list-disc space-y-2 pl-4 text-sm text-leaf-900/80 marker:text-leaf-600">
+              <li>Photograph the real product in daylight.</li>
+              <li>Say when it was harvested or made.</li>
+              <li>Keep your stock up to date so buyers can’t order more than you have.</li>
             </ul>
           </Card>
         </aside>

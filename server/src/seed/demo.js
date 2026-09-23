@@ -1,7 +1,5 @@
-// Demo sellers, listings (with photos), order history, reviews and chats.
-// Used by `npm run seed` locally, and at server start when SEED_DEMO_DATA=true (e.g. a test deployment).
-// Demo photos ship with the code (server/seed-data/images, served at /seed-images), so they survive restarts.
-// Accounts that people create themselves are never touched.
+// Demo sellers, listings, orders, reviews and chats, for local development and test deployments.
+// The photos ship in server/seed-data/images, so they survive restarts on hosts that wipe the disk.
 import bcrypt from 'bcryptjs';
 import { col, fn } from 'sequelize';
 import { Conversation, Message, Order, OrderItem, Product, Review, User } from '../models/index.js';
@@ -161,11 +159,8 @@ const HOUR = 3_600_000;
 const ago = (hours) => new Date(Date.now() - hours * HOUR);
 const seedImage = (slug) => `/seed-images/${slug}.webp`;
 
-/**
- * Creates the demo data. With `refresh`, existing demo accounts and listings are also brought back to their
- * demo state and retired demo listings removed; without it, only missing data is added, so changes people make
- * while testing a deployment are kept.
- */
+// Adds whatever demo data is missing, so testers' changes survive restarts. With `refresh`, demo accounts
+// and listings are also reset to their demo values and retired demo listings are removed.
 export async function seedDemoData({ password, refresh = false }) {
   const passwordHash = await bcrypt.hash(password, 12);
 

@@ -38,15 +38,15 @@ export default function AuthShell({ title, subtitle, children, footer }) {
 
         <div className="absolute inset-x-12 bottom-14 text-white">
           <p className="font-display text-4xl font-semibold leading-tight">
-            Fresh from the farm,
+            Buy and sell food
             <br />
-            <span className="italic text-leaf-300">straight to your door.</span>
+            <span className="italic text-leaf-300">without a middleman.</span>
           </p>
           <ul className="mt-6 space-y-3 text-leaf-100">
             {[
               [Banknote, 'Pay in cash when your order arrives'],
               [MessageCircle, 'Talk to the people who grow your food'],
-              [Star, 'Every seller is rated by real buyers']
+              [Star, 'Sellers are rated by buyers who ordered from them']
             ].map(([Icon, text]) => (
               <li key={text} className="flex items-center gap-3">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">

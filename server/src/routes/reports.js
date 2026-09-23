@@ -34,7 +34,7 @@ router.post('/', requireAuth, writeLimiter, async (req, res) => {
   const duplicate = await Report.findOne({
     where: { reporterId: req.user.id, targetType: input.targetType, targetId: input.targetId, status: 'open' }
   });
-  if (duplicate) throw new HttpError(409, 'You already have an open report about this. Our team will review it.');
+  if (duplicate) throw new HttpError(409, 'You already have an open report about this. An admin will review it.');
 
   const report = await Report.create({ ...input, reporterId: req.user.id });
   res.status(201).json({ report });

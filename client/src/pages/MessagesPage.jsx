@@ -34,7 +34,7 @@ const GROUP_GAP_MS = 5 * 60 * 1000;
 const TYPING_IDLE_MS = 3000;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
-/* ---------- Conversation list ---------- */
+// Conversation list
 
 function ConversationRow({ conversation, active, meId }) {
   const { isOnline, isTyping } = useRealtime();
@@ -71,7 +71,7 @@ function ConversationRow({ conversation, active, meId }) {
                 ) : (
                   <Check className="h-4 w-4 shrink-0 text-sage-400" aria-label="Sent" />
                 ))}
-              <span className="truncate">{conversation.lastMessageText || 'Say hello 👋'}</span>
+              <span className="truncate">{conversation.lastMessageText || 'No messages yet'}</span>
             </p>
           )}
           {unread && (
@@ -152,7 +152,7 @@ function ConversationList({ conversations, activeId, meId }) {
   );
 }
 
-/* ---------- Messages ---------- */
+// Messages
 
 // Marks where consecutive messages from the same person (within a few minutes) start and end.
 function annotate(items) {
@@ -280,7 +280,7 @@ function Lightbox({ src, onClose }) {
   );
 }
 
-/* ---------- Composer ---------- */
+// Composer
 
 function Composer({ conversationId, onSend, disabled, product, onRemoveProduct, quickReplies }) {
   const draftKey = `toumai.draft.${conversationId}`;
@@ -439,7 +439,7 @@ function Composer({ conversationId, onSend, disabled, product, onRemoveProduct, 
   );
 }
 
-/* ---------- Details panel ---------- */
+// Details panel
 
 function DetailsPanel({ other, items }) {
   const { isOnline, lastSeenOf } = useRealtime();
@@ -521,7 +521,7 @@ function DetailsPanel({ other, items }) {
   );
 }
 
-/* ---------- Thread ---------- */
+// Thread
 
 function Thread({ id }) {
   const { user } = useAuth();

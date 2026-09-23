@@ -4,10 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { api } from '../lib/api';
 
-/**
- * Opens (or creates) the conversation with another user and navigates to it.
- * An optional product is passed along so the composer can reference it.
- */
+// Opens (or creates) the conversation with another user, optionally about a product, and navigates to it.
 export function useStartConversation() {
   const { user } = useAuth();
   const navigate = useNavigate();

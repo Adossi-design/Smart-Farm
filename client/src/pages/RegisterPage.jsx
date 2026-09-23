@@ -42,7 +42,7 @@ export default function RegisterPage() {
   return (
     <AuthShell
       title={isSeller ? 'Start selling today' : 'Create your account'}
-      subtitle={isSeller ? 'Reach buyers across Chad. Listing is free.' : 'Join the market in less than a minute.'}
+      subtitle={isSeller ? 'Listing is free, and buyers pay you in cash on delivery.' : 'All you need is your name, email and a password.'}
       footer={
         <>
           Already have an account?{' '}

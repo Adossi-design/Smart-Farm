@@ -39,10 +39,7 @@ const buildUrl = (path, query) => {
   return qs ? `${url}?${qs}` : url;
 };
 
-/**
- * Calls the API and returns parsed JSON, or throws ApiError with the server's message.
- * `body` may be a plain object (sent as JSON) or FormData (sent as multipart).
- */
+// Returns parsed JSON or throws ApiError. `body` can be a plain object (sent as JSON) or FormData (multipart).
 export async function api(path, { method = 'GET', body, query, signal } = {}) {
   const headers = {};
   if (authToken) headers.Authorization = `Bearer ${authToken}`;

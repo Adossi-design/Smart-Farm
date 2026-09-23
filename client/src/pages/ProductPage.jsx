@@ -299,8 +299,8 @@ export default function ProductPage() {
           <ul className="mt-6 space-y-3 text-sm">
             {[
               [Banknote, 'Pay in cash on delivery', 'Nothing is charged online.'],
-              [Truck, 'Delivery arranged with the seller', product.location ? `Ships from ${product.location}.` : 'Agree details in chat.'],
-              [MessageCircle, 'Questions before you buy?', 'Chat with the seller — they usually reply the same day.']
+              [Truck, 'Delivery arranged with the seller', product.location ? `Available in ${product.location}. Agree on the details in chat.` : 'Agree on the details in chat.'],
+              [MessageCircle, 'Questions before you buy?', 'Ask the seller in chat before you order.']
             ].map(([Icon, title, text]) => (
               <li key={title} className="flex gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-leaf-50 text-leaf-700">

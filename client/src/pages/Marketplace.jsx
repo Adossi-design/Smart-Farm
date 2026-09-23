@@ -47,7 +47,7 @@ import { formatCFA, formatNumber } from '../lib/format';
 const FILTER_KEYS = ['q', 'category', 'location', 'minPrice', 'maxPrice', 'sort', 'inStock'];
 const POPULAR_SEARCHES = ['Tomatoes', 'Mangoes', 'Fish', 'Honey', 'Millet'];
 
-/* ---------- Home ---------- */
+// Home
 
 function HeroSearch() {
   const navigate = useNavigate();
@@ -85,15 +85,15 @@ function Hero({ listingCount, sellerCount }) {
         <div className="animate-fade-up">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-leaf-100 ring-1 ring-inset ring-white/15">
             <Sprout className="h-3.5 w-3.5 text-leaf-300" aria-hidden />
-            Straight from farms, lakes and herds across Chad
+            A marketplace for local food
           </span>
           <h1 className="mt-6 font-display text-[2.6rem] font-semibold leading-[1.03] tracking-tight text-white sm:text-6xl">
-            Fresh from the farm,
+            Buy fresh food
             <br />
-            <span className="font-medium italic text-leaf-300">straight to your door.</span>
+            <span className="font-medium italic text-leaf-300">directly from local producers.</span>
           </h1>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-leaf-100/85">
-            Buy vegetables, grains, fish, meat and more from the people who produce them — and pay in cash when your order arrives.
+            Farmers, fishers and food producers list what they have for sale. You order from them, agree on delivery in the chat and pay in cash when your order arrives.
           </p>
           <HeroSearch />
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
@@ -112,7 +112,7 @@ function Hero({ listingCount, sellerCount }) {
             {[
               [Banknote, 'Pay on delivery'],
               [MessageCircle, 'Chat with sellers'],
-              [ShieldCheck, 'Rated by real buyers']
+              [ShieldCheck, 'Rated by buyers who ordered']
             ].map(([Icon, label]) => (
               <li key={label} className="flex items-center gap-2">
                 <Icon className="h-4 w-4 text-leaf-300" aria-hidden />
@@ -143,7 +143,7 @@ function Hero({ listingCount, sellerCount }) {
                 </span>
                 <div>
                   <p className="text-xl font-bold leading-none">{formatNumber(listingCount)}</p>
-                  <p className="text-xs text-sage-600">fresh listings</p>
+                  <p className="text-xs text-sage-600">listings</p>
                 </div>
               </div>
               {sellerCount > 0 && (
@@ -255,7 +255,7 @@ function HowItWorks() {
   ];
   return (
     <section id="how-it-works" className="scroll-mt-28">
-      <SectionHeader eyebrow="How it works" title="From their field to your table" />
+      <SectionHeader eyebrow="How it works" title="Ordering takes three steps" />
       <div className="grid gap-4 md:grid-cols-3">
         {steps.map(([Icon, title, text], index) => (
           <div key={title} className="relative overflow-hidden rounded-3xl border border-sage-200/80 bg-white p-6 shadow-card">
@@ -279,10 +279,10 @@ function SellerCta() {
       <div className="grid items-stretch lg:grid-cols-2">
         <div className="relative z-10 px-6 py-12 sm:px-12 lg:py-16">
           <p className="eyebrow">For farmers and producers</p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Sell your harvest to buyers across Chad</h2>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Sell directly to buyers, without a middleman</h2>
           <ul className="mt-6 space-y-3 text-sage-800">
             {[
-              'List a product in two minutes, with photos',
+              'List your products with photos, a price and how much you have',
               'Receive orders and chat with buyers in one place',
               'No fees — buyers pay you directly on delivery'
             ].map((point) => (
@@ -332,7 +332,7 @@ function HomeView() {
       <section>
         <SectionHeader
           eyebrow="Just listed"
-          title="Fresh this week"
+          title="New on the market"
           action={
             <Link to="/?view=all" className="flex items-center gap-1 text-sm font-semibold text-leaf-700 hover:text-leaf-800">
               See all <ArrowRight className="h-4 w-4" aria-hidden />
@@ -348,7 +348,7 @@ function HomeView() {
 
       {(sellers.isPending || sellers.data?.length > 0) && (
         <section>
-          <SectionHeader eyebrow="Trusted by buyers" title="Top-rated producers" />
+          <SectionHeader eyebrow="Rated by buyers" title="Top-rated producers" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {sellers.isPending
               ? Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-60 rounded-3xl" />)
@@ -363,7 +363,7 @@ function HomeView() {
   );
 }
 
-/* ---------- Results ---------- */
+// Results
 
 function FilterPanel({ filters, onApply }) {
   const [draft, setDraft] = useState({ location: '', minPrice: '', maxPrice: '' });
@@ -527,14 +527,14 @@ function ResultsView({ filters, update, clearAll }) {
             ) : !results.isPending && items.length === 0 ? (
               <EmptyState
                 icon={SearchX}
-                title="Nothing matches yet"
+                title="No products match"
                 action={
                   <Button variant="secondary" onClick={clearAll}>
                     Clear filters
                   </Button>
                 }
               >
-                Try a broader search or another category. New listings are added every day.
+                Try a broader search or another category.
               </EmptyState>
             ) : (
               <>

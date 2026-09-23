@@ -9,9 +9,8 @@ const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models
 const MAX_TOOL_ROUNDS = 4;
 const MIN_ATTEMPT_MS = 5_000;
 
-// Google's free tier is often slow or overloaded. A reply may take up to turnBudgetMs; if the current
-// model hasn't answered after hedgeAfterMs, the next model is asked in parallel and the first answer wins.
-// Exported so tests can shorten them.
+// The free tier is often slow: if a model hasn't answered after hedgeAfterMs, the next one is asked in
+// parallel, and a reply may take up to turnBudgetMs in total. Exported so tests can shorten them.
 export const timings = { turnBudgetMs: 75_000, hedgeAfterMs: 12_000 };
 
 const CATEGORY_GUIDE = Object.entries(CATEGORY_LABELS)
@@ -89,7 +88,7 @@ export async function searchProducts({ query, category, location, maxPrice } = {
   }));
 }
 
-// --- Catalog fallback: used when Gemini is unavailable, so product questions still get answers. ---
+// Catalog fallback, used when Gemini is unavailable so product questions still get answers.
 
 const STOP_WORDS = new Set(
   (
@@ -270,14 +269,8 @@ function userFacingError(reasons) {
   return new HttpError(503, 'The assistant is very busy right now. Please try again in a moment.');
 }
 
-/**
- * Runs a chat turn. `history` is [{ role: 'user' | 'assistant', content }], ending with the user's message.
- * Returns the reply text plus any products the assistant looked at, so the UI can show them as cards.
- *
- * Models are tried in configured order. The next model starts when the current one fails (overloaded,
- * out of free quota, retired) or is still busy after `timings.hedgeAfterMs`. Every model answers the turn
- * from scratch, so thought signatures never cross models. The first answer wins; the rest are cancelled.
- */
+// Runs one chat turn and returns the reply plus the products it looked at, shown as cards in the UI.
+// Each model answers from scratch, so Gemini's thought signatures never cross models; the first answer wins.
 export function runAssistant(history, { userName } = {}) {
   if (!config.gemini.apiKey) {
     throw new HttpError(503, 'The assistant is not set up yet. Add GEMINI_API_KEY to the server environment.', {

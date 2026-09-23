@@ -346,7 +346,7 @@ function Footer() {
         <div>
           <Logo light />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-leaf-200/80">
-            Fresh food straight from the people who grow, catch and make it. Chat with sellers, order in minutes, pay on delivery.
+            A marketplace where farmers, fishers and food producers sell directly to the people who buy their food. Orders are paid in cash on delivery.
           </p>
         </div>
         {columns.map((column) => (
@@ -366,7 +366,6 @@ function Footer() {
       </div>
       <div className="container-page relative flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-leaf-300/70 sm:flex-row sm:justify-between">
         <p>© {year} Toumaï Market</p>
-        <p>Made for farmers, fishers and food lovers across Chad.</p>
       </div>
     </footer>
   );
