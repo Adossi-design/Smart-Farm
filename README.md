@@ -1,100 +1,144 @@
 # Toumaï Market
 
-A marketplace where farmers, fishers and food producers sell directly to buyers. Buyers browse and order, sellers manage listings and orders, both sides chat in real time, and an AI assistant helps people find products. Payment is **cash on delivery** for now — there is no online payment step.
+Toumaï Market is a web marketplace where farmers, fishers and other food producers sell directly to the people who buy their food. Sellers list what they have, buyers order and talk with them in a live chat, and payment happens in cash when the order is delivered.
 
-## Features
+It is a working prototype. Everything described here works and can be tried with demo data, but a few things still stand between it and real customers. They are listed under [Current stage](#current-stage).
 
-- **Marketplace**: a storefront home (categories, fresh listings, top-rated producers), search with category, price, location and in-stock filters, sorting, and one-tap "add to cart" from any product card.
-- **Product and seller pages**: large photos, stock levels, seller profile with rating breakdown, orders delivered and reviews, "more from this seller" and similar products.
-- **Accounts**: buyer and seller sign-up, profiles with photos, password change. Admin accounts can only be created from the command line.
-- **Cart and checkout**: a slide-over cart, one checkout for items from several sellers (split into one order per seller) and a confirmation screen. The server calculates every price and reserves stock inside a transaction, so buyers can't change prices or order more than exists.
-- **Orders**: sellers accept, mark ready and mark delivered; either side can cancel early, which returns the stock. Each order has a timeline with the time of every step, and both sides see changes live.
-- **Seller dashboard**: new orders to accept in one tap, 30-day sales chart, and listings with inline stock editing and a live/hidden switch. The listing form shows a live preview of the product card.
-- **Reviews**: buyers can rate a seller once per delivered order; seller ratings update automatically.
-- **Messaging**: real-time chat with photo messages, typing indicators, online status, read ticks, quick replies, drafts, and a side panel showing the orders between the two people and the listings discussed.
-- **Moderation**: users report listings or sellers; admins review reports, remove listings and suspend accounts.
-- **AI assistant**: Google Gemini (free API tier) answers farming questions and searches the live catalog, showing matching products as cards. When Gemini is busy or out of quota, it still answers product questions with a plain catalog search.
-- **Mobile**: designed for phones first — bottom tab bar, bottom-sheet filters and dialogs, full-screen chat and a sticky "Add to cart" bar.
+## Why I built it
 
-## Tech stack
+Many farmers and small food producers sell through informal channels, which makes it hard for them to reach customers beyond their immediate area. Buyers have the opposite problem: they struggle to find local food sources they can trust, and before they buy, they usually want to ask about quality, stock or delivery. I wanted to explore whether a simple platform could connect the two sides directly, without a middleman in between.
+
+I gave the project four goals: bring producers and buyers onto one platform, build trust through profiles, ratings, reviews and reporting, make ordering quick with clear listings and a simple checkout, and let people use it in the language they are most comfortable with. This version covers the first three, and translations are the next step.
+
+## How the app approaches the problem
+
+**Being found.** Sellers create listings with a photo, a price per unit, the quantity they have and the town the product comes from. Buyers can browse by category, search, filter by price, town and availability, or ask the assistant in their own words, for example "fish under 3 000 CFA".
+
+**Trust.** Every seller has a public page with their listings, rating, number of delivered orders and reviews. A review can only come from a buyer whose order was delivered, and only once per order, so ratings reflect real sales. Anyone can report a listing or a seller, and admins can take listings down or suspend accounts. Phone numbers stay private until two people have an order together.
+
+**Talking before and after buying.** Buyers and sellers chat in real time, with photos, typing indicators, online status and read receipts. Each conversation also shows the listings being discussed and the orders between the two people, so a question about delivery stays next to the order it is about.
+
+**Ordering.** A buyer can order from several sellers in one checkout. Each seller receives a separate order, accepts it, marks it ready and then delivered, and the buyer sees every step as it happens. The buyer can cancel until the seller accepts, and the seller can cancel until the order is ready; in both cases the stock goes back on sale. Payment is cash on delivery, because online payment was deliberately left out of this version.
+
+**Selling.** The seller dashboard shows new orders waiting for an answer, sales over the last 30 days, and every listing with its stock, which the seller can change in place. While writing a listing, the seller sees a preview of how it will look to buyers.
+
+**Asking the assistant.** The assistant uses Google's Gemini API to answer questions about products and farming, and it searches the live catalog to show matching listings. It runs on Gemini's free tier, which is slow at busy times and allows only a small number of requests per day, so when Gemini is unavailable, the assistant still answers product questions with a plain catalog search.
+
+**Phones first.** The screens were designed for a phone before a computer: a bottom tab bar, filters and dialogs that slide up from the bottom, a full-screen chat, and an "Add to cart" button that stays within reach.
+
+## The first version, and why I rebuilt it
+
+This is the second version of the project. The first one is still in this repository's history on the `main` branch. It already had listings, chat, reviews, reports, an admin dashboard, an AI assistant, and French and Arabic translations. Looking at it again as an app that real people would rely on showed that it worked as a demo but was not ready for real users. Account roles and the live chat were not properly protected, the server accepted prices sent by the browser, stock never went down after an order, sellers could not see what had been ordered, and the hosting setup could not keep live chat connections or uploaded photos.
+
+I rebuilt it from scratch with the same technologies. In this version:
+
+- admin accounts can only be created from the command line;
+- every live connection has to prove who it is;
+- the server calculates prices and reserves stock itself;
+- orders move through clear steps that both sides can follow;
+- reviews require a delivered order;
+- the app runs on a host that supports live connections.
+
+## Current stage
+
+Toumaï Market is a prototype that runs on free hosting with demo data. Before it could serve real buyers and sellers, it needs:
+
+- online payment, since every order is currently paid in cash on delivery;
+- French and Arabic, which the first version had and this one does not have yet;
+- email verification and password reset by email;
+- permanent photo storage. Supabase Storage is supported but has to be configured; without it, uploaded photos disappear when the free server restarts;
+- paid hosting and a paid Gemini key. Free Render services go to sleep after 15 minutes without visitors, free Render databases are deleted after a limited time (30 days when this was written), and the free Gemini tier only answers a few dozen questions a day.
+
+## How it is built
+
+The project is one repository with two npm workspaces: a React web app in `client/` and an Express API in `server/`. In production, one Node server hosts the website, the API and the live chat together, so the whole app runs as a single service. Data is stored in Postgres (SQLite during development). The database schema changes through migrations, so an update never has to wipe existing data.
 
 | Part | Technology |
 | --- | --- |
-| Web client | React 18, Vite, Tailwind CSS, React Router 7, TanStack Query, Socket.IO client |
-| API | Node.js 20+, Express 5, Sequelize, Zod validation, Socket.IO, JWT, Multer |
-| Database | SQLite for local development, Postgres in production; schema managed by migrations (Umzug) |
-| AI | Google Gemini REST API with function calling (`gemini-3.6-flash`, falling back to other Flash models when it is busy) |
-| Images | Local disk in development, Supabase Storage in production |
+| Web app | React 18, Vite, Tailwind CSS, React Router 7, TanStack Query, Socket.IO client |
+| API | Node.js 20+, Express 5, Sequelize, Zod, Socket.IO, JWT, Multer |
+| Database | Postgres in production, SQLite locally, migrations with Umzug |
+| AI assistant | Google Gemini REST API with function calling (`gemini-3.6-flash`, with fallback models) |
+| Images | Supabase Storage when configured, otherwise the server's disk |
+| Tests | node:test, supertest and socket.io-client |
+
+Several technical decisions come directly from the problems above:
+
+- **The server decides prices and stock.** The browser only sends which listings and how many. The server reads the prices from the database and reserves stock inside a transaction, so nobody can change a price and two buyers cannot both buy the last item.
+- **Orders keep their history.** Each order copies the product's name, price and unit, and records when it was accepted, made ready, delivered or cancelled. Editing or removing a listing later does not change past orders.
+- **Ratings come from real orders.** Reviews are linked to delivered orders, one per order, and a seller's rating is recalculated from them.
+- **Private details stay private.** Email addresses never appear on public pages. A seller's phone number is only shown to buyers who ordered from them, and a buyer's delivery phone only to those sellers.
+- **Live updates are authenticated.** Messages, typing indicators and order updates travel over Socket.IO. Every connection must present a valid login token, and each user only receives their own events.
+- **The assistant expects a slow free tier.** If Gemini has not answered after 12 seconds, a second model is asked in parallel and the first answer is used. If nothing answers within 75 seconds, or the daily quota is used up, a catalog search answers instead.
+- **Uploads are checked by their content.** Photos must really be JPEG, PNG or WebP (the server reads the file itself, not only its name) and at most 5 MB.
+
+Passwords are hashed with bcrypt, and login tokens expire after 7 days. Every request is validated. Signing in, using the assistant, and creating listings, orders, messages or reports are rate-limited.
 
 ## Project layout
 
 ```
 client/              React web app
   src/pages/         One file per screen (marketplace, product, messages, seller dashboard, admin, …)
-  src/components/    Shared UI (ui.jsx primitives, Botanical illustrations, OrderCard, Assistant, …)
-  src/context/       Auth, cart, toast and real-time (presence, typing) state
-  src/lib/           API client, constants, formatting
+  src/components/    Shared interface pieces and the botanical illustrations
+  src/context/       Sign-in, cart, notifications and live (presence, typing) state
+  src/lib/           API client, constants and formatting
   src/assets/        Hero and category photos
 server/              Express API
   src/routes/        One router per resource (auth, products, orders, conversations, admin, …)
-  src/models/        Sequelize models and associations
-  src/migrations/    Database schema changes — add new files, never edit shipped ones
-  src/services/      Gemini assistant, image storage, real-time events
+  src/models/        Database models
+  src/migrations/    Database schema changes (add new files, never edit ones already shipped)
+  src/services/      Gemini assistant, image storage, live events
   src/scripts/       seed, migrate, create-admin
-  seed-data/         Demo product photos used by the seed
-  test/              API and real-time tests (node:test + supertest + socket.io-client)
-render.yaml          One-click deployment to Render
+  seed-data/         Photos used by the demo data
+  test/              API and live-event tests
+render.yaml          Deployment to Render
 ```
 
-## Run it locally
+## Running it locally
 
-Requires Node.js 20.17 or newer.
+You need Node.js 20.17 or newer.
 
 ```bash
-npm install                          # installs client and server
+npm install                          # installs the client and the server
 cp server/.env.example server/.env   # then set JWT_SECRET (see the comment in the file)
 npm run seed                         # optional: demo accounts and listings
 npm run dev                          # API on :5000, web app on http://localhost:5173
 ```
 
-The web app proxies `/api` to the API in development, so no client configuration is needed.
+During development, the web app forwards `/api` requests to the API, so the client needs no configuration.
 
-**Demo data** (`npm run seed`, password `demo-password`): five sellers with 23 photographed listings, three buyers, a month of delivered orders and reviews, a few open orders and two chats. Re-running the seed is safe; it never touches accounts you create yourself.
+### Demo data
+
+`npm run seed` creates five sellers with 23 listings (with photos), three buyers, a month of delivered orders and reviews, a few open orders and two conversations. The demo sellers are based in towns in Chad, and prices are in CFA francs. Locally, every demo account uses the password `demo-password`. Running the seed again is safe, because it never touches accounts that people created themselves.
 
 | Email | Role |
 | --- | --- |
 | `buyer@demo.test` (also `mahamat@`, `zenaba@`) | Buyer |
-| `amina@demo.test` (vegetables), `moussa@` (grains), `fatime@` (fish and dairy), `oumar@` (livestock), `achta@` (Sahel products) | Sellers |
+| `amina@demo.test` (vegetables), `moussa@` (grains), `fatime@` (fish and dairy), `oumar@` (livestock), `achta@` (Sahel products) | Seller |
 | `admin@demo.test` | Admin |
 
-Demo photos are openly licensed; see [server/seed-data/CREDITS.md](server/seed-data/CREDITS.md) and [client/src/assets/CREDITS.md](client/src/assets/CREDITS.md).
+### The assistant
 
-To try the assistant, get a free key at [Google AI Studio](https://aistudio.google.com/apikey) and set `GEMINI_API_KEY` in `server/.env`. Without it, the rest of the app works and the assistant falls back to a plain catalog search.
+To try the assistant, get a free key from [Google AI Studio](https://aistudio.google.com/apikey) and set `GEMINI_API_KEY` in `server/.env`. Without a key, the rest of the app works normally and the assistant answers with a catalog search.
 
-About Google's free tier — fine for trying the assistant, not enough for real users:
-
-- **Very low limits.** At the time of writing, free keys get about 20 requests per model per day. A product question uses 2 requests (one to search, one to answer), so that is roughly 10 questions a day per model. The assistant spreads load over the fallback models, but expect it to report its usage limit after a few dozen questions a day.
-- **Slow at busy times.** Free-tier replies often take 10–60 seconds, and models are sometimes "experiencing high demand". The assistant asks a second model in parallel after 12 seconds and gives up after 75.
-- **Data use.** Under Google's [Gemini API terms](https://ai.google.dev/gemini-api/terms), free-tier prompts and replies may be used to improve Google's products.
-
-Before launch, enable billing for the key's Google Cloud project; Flash models are inexpensive, and paid keys get far higher limits and priority. Current limits: https://ai.google.dev/gemini-api/docs/rate-limits
+The free tier is fine for trying the assistant, but not for real users. When this was written, a free key allowed about 20 requests per model per day, and a product question uses two of them (one to search, one to answer). Replies often take 10 to 60 seconds at busy times. Under Google's [Gemini API terms](https://ai.google.dev/gemini-api/terms), prompts and replies on the free tier may also be used to improve Google's products. Before launch, enable billing for the key's Google Cloud project. Current limits are listed at https://ai.google.dev/gemini-api/docs/rate-limits.
 
 ## Scripts
 
-Run from the repository root:
+Run these from the repository root:
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Starts the API and the web app with live reload |
-| `npm test` | Runs the API test suite |
-| `npm run lint` | Lints the web app |
+| `npm run dev` | Starts the API and the web app, reloading on changes |
+| `npm test` | Runs the API tests |
+| `npm run lint` | Checks the web app's code |
 | `npm run build` | Builds the web app into `client/dist` |
-| `npm run seed` | Adds demo data (refuses to run in production) |
+| `npm run seed` | Adds or refreshes the demo data (on a production database, it requires `SEED_PASSWORD`) |
 
 Server-only commands:
 
 - `npm run migrate -w server` applies database migrations.
-- `npm run create-admin -w server -- you@example.com "Your Name"` creates an admin account, or promotes an existing account to admin. A new account takes its password from the `ADMIN_PASSWORD` environment variable (at least 12 characters):
+- `npm run create-admin -w server -- you@example.com "Your Name"` creates an admin account, or makes an existing account an admin. A new account takes its password from the `ADMIN_PASSWORD` environment variable, which needs at least 12 characters:
 
   ```bash
   ADMIN_PASSWORD='a-long-password' npm run create-admin -w server -- you@example.com "Your Name"      # macOS, Linux, Git Bash
@@ -103,59 +147,55 @@ Server-only commands:
   $env:ADMIN_PASSWORD = 'a-long-password'; npm run create-admin -w server -- you@example.com "Your Name"   # Windows PowerShell
   ```
 
-Tests run against in-memory SQLite by default. To run them against Postgres, set `DATABASE_URL` to an empty database before `npm test`.
-
-## Configuration
-
-Server settings live in `server/.env`. All options are documented in [server/.env.example](server/.env.example).
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `JWT_SECRET` | Yes | Signs login tokens. At least 32 random characters in production. |
-| `DATABASE_URL` | In production | Postgres connection string. Leave empty locally to use SQLite. |
-| `DATABASE_SSL` | No | Set `true` if your Postgres provider requires SSL. |
-| `CLIENT_URL` | Only if the site is hosted separately | The web app's URL, allowed by CORS. Comma-separate several. Not needed when the server hosts the site. |
-| `GEMINI_API_KEY` | For the assistant | Google AI Studio key. |
-| `GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS` | No | The main model and the fallbacks tried when it is overloaded, out of free quota or retired. Google retires models over time; if the assistant stops answering, check the server log and update these. |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` | For real users | Where uploaded photos are stored. The bucket must be public. Without it, uploads are kept on the server's disk, which Render wipes on every restart. |
-| `SEED_DEMO_DATA`, `SEED_PASSWORD` | No | With `SEED_DEMO_DATA=true`, the server adds the demo sellers, listings and orders at start-up (only what is missing, so testers' changes are kept). The demo accounts use `SEED_PASSWORD` (12+ characters). Turn it off before real users arrive. |
-
-When `client/dist` exists (after `npm run build`), the server also hosts the web app, so the whole app runs as a single service on one address. To host the site elsewhere instead, build it with `VITE_API_URL` set to the API's public URL and set `CLIENT_URL` on the server.
+The tests use an in-memory SQLite database by default. To run them against Postgres, set `DATABASE_URL` to an empty database before running `npm test`.
 
 ## Deploying to Render
 
-[render.yaml](render.yaml) describes the whole deployment: one web service (website, API and live chat) and a free Postgres database, in Render's Frankfurt region.
+[render.yaml](render.yaml) describes the whole deployment: one web service for the website, API and live chat, and a free Postgres database, both in Render's Frankfurt region.
 
-1. Sign in to [Render](https://render.com) (signing in with GitHub is easiest).
-2. Choose **New → Blueprint**, select this repository and the branch to deploy.
-3. When asked, enter `GEMINI_API_KEY` and a `SEED_PASSWORD` of your choice (12+ characters; it's the password of the demo accounts, including `admin@demo.test`, so keep it private).
-4. Wait for the first deploy (a few minutes), then open the service's `onrender.com` address.
+1. Sign in to [Render](https://render.com) with GitHub.
+2. Click **New**, choose **Blueprint**, then select this repository and the branch to deploy.
+3. When Render asks, enter your `GEMINI_API_KEY` and a `SEED_PASSWORD` of at least 12 characters. The seed password becomes the password of every demo account, including `admin@demo.test`, so keep it private.
+4. Wait for the first deploy, which takes a few minutes, then open the service's `onrender.com` address.
 
-The server applies database migrations every time it starts. When you are ready for real users: set `SEED_DEMO_DATA` to `false`, add the `SUPABASE_*` variables so photos persist, and create your own admin account by running `create-admin` against the production database from your computer. In Render, copy the database's **External Database URL**, then in the repository folder run (PowerShell shown; see [Scripts](#scripts) for Bash):
+The server applies database migrations every time it starts. Before real users arrive:
+
+- set `SEED_DEMO_DATA` to `false`;
+- add the `SUPABASE_*` variables so photos are kept;
+- create your own admin account by running `create-admin` from your computer against the production database.
+
+To create the admin account, copy the database's **External Database URL** from Render, then run the following in the repository folder (PowerShell shown; see [Scripts](#scripts) for Bash):
 
 ```powershell
 $env:DATABASE_URL = 'postgres://…external URL…'; $env:DATABASE_SSL = 'true'; $env:ADMIN_PASSWORD = 'a-long-password'
 npm run create-admin -w server -- you@example.com "Your Name"
 ```
 
-Close that terminal afterwards so later commands don't point at production.
+Close that terminal afterwards so that later commands do not point at the production database.
 
-Render's free tier is fine for trying things out but not for real users: free web services sleep after 15 minutes without traffic (the next visit takes up to a minute to wake them), and free Postgres databases are deleted after a limited period (30 days at the time of writing).
+**Railway** works the same way: create a Postgres database and one service from this repository, with the build command `npm ci --include=dev && npm run build -w client`, the start command `npm start -w server`, and the same variables.
 
-**Railway** works the same way: create a Postgres database and one service from this repository with build command `npm ci --include=dev && npm run build -w client`, start command `npm start -w server`, and the same variables.
+## Configuration
 
-## Security notes
+Server settings live in `server/.env`, and every option is explained in [server/.env.example](server/.env.example).
 
-- Passwords are hashed with bcrypt. Tokens expire after 7 days.
-- Every request body and query is validated. Prices, totals and stock are computed on the server.
-- Anyone can register as a buyer or seller, but admin accounts only come from `create-admin`.
-- Real-time connections require a valid token, and each user only receives their own events.
-- Sign-in, the assistant, and creating listings, orders, messages and reports are rate-limited.
-- Uploads are limited to 5 MB and must really be JPEG, PNG or WebP images; the server checks the file contents, not just the file name.
-- Email addresses and phone numbers never appear on public pages. A seller's phone number is only shared with buyers who have ordered from them, and a buyer's delivery phone only with the sellers they ordered from.
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `JWT_SECRET` | Yes | Signs login tokens. Use at least 32 random characters in production. |
+| `DATABASE_URL` | In production | Postgres connection string. Leave it empty locally to use SQLite. |
+| `DATABASE_SSL` | No | Set to `true` if your Postgres provider requires SSL. |
+| `CLIENT_URL` | Only if the website is hosted separately | The website's address, allowed by CORS. Separate several addresses with commas. |
+| `GEMINI_API_KEY` | For the assistant | Google AI Studio key. |
+| `GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS` | No | The main model and the fallbacks tried when it is busy, out of free quota or retired. Google retires models over time, so if the assistant stops answering, check the server log and update these. |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` | For real users | Where uploaded photos are stored. The bucket must be public. Without it, uploads are kept on the server's disk, which Render wipes on every restart. |
+| `SEED_DEMO_DATA`, `SEED_PASSWORD` | No | With `SEED_DEMO_DATA=true`, the server adds any missing demo sellers, listings and orders when it starts, and keeps changes that testers made. The demo accounts use `SEED_PASSWORD` (at least 12 characters). |
 
-## Not included yet
+When `client/dist` exists (after `npm run build`), the server also hosts the website. To host the website somewhere else instead, build it with `VITE_API_URL` set to the API's public address, and set `CLIENT_URL` on the server.
 
-- Online payments (orders are cash on delivery)
-- Email verification and password reset by email
-- Translations (the interface is English only)
+## Photo credits
+
+All photos are openly licensed. See [server/seed-data/CREDITS.md](server/seed-data/CREDITS.md) for the demo product photos and [client/src/assets/CREDITS.md](client/src/assets/CREDITS.md) for the photos used in the interface.
+
+## Author
+
+Designed and built by Adossi Fred William ([Adossi-design](https://github.com/Adossi-design) on GitHub).
