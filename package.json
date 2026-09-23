@@ -1,7 +1,7 @@
 {
   "name": "toumai-market",
   "private": true,
-  "description": "Marketplace connecting local farmers and food producers with buyers.",
+  "description": "Marketplace connecting farmers and food producers in Chad with buyers.",
   "workspaces": [
     "server",
     "client"

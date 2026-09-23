@@ -346,7 +346,7 @@ function Footer() {
         <div>
           <Logo light />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-leaf-200/80">
-            A marketplace where farmers, fishers and food producers sell directly to the people who buy their food. Orders are paid in cash on delivery.
+            A marketplace where farmers, fishers and food producers across Chad sell directly to the people who buy their food. Orders are paid in cash on delivery.
           </p>
         </div>
         {columns.map((column) => (

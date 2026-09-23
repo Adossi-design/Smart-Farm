@@ -1,30 +1,38 @@
 # Toumaï Market
 
-Toumaï Market is a web marketplace where farmers, fishers and other food producers sell directly to the people who buy their food. Sellers list what they have, buyers order and talk with them in a live chat, and payment happens in cash when the order is delivered.
+Toumaï Market is a web marketplace for Chad, where farmers, fishers and other food producers sell directly to the people who buy their food. Sellers list what they have, buyers order and talk with them in a live chat, and payment happens in cash when the order is delivered.
 
 It is a working prototype. Everything described here works and can be tried with demo data, but a few things still stand between it and real customers. They are listed under [Current stage](#current-stage).
 
 ## Why I built it
 
-Many farmers and small food producers sell through informal channels, which makes it hard for them to reach customers beyond their immediate area. Buyers have the opposite problem: they struggle to find local food sources they can trust, and before they buy, they usually want to ask about quality, stock or delivery. I wanted to explore whether a simple platform could connect the two sides directly, without a middleman in between.
+I built Toumaï Market for my country, Chad. We have many sellers, but there is no easy way for them to sell their products across the country. A business can succeed when people see it, but most sellers are not seen, so they struggle to sell, and many cannot get a fair price because the market is hard for them to reach.
 
-I gave the project four goals: bring producers and buyers onto one platform, build trust through profiles, ratings, reviews and reporting, make ordering quick with clear listings and a simple checkout, and let people use it in the language they are most comfortable with. This version covers the first three, and translations are the next step.
+For buyers, it is not always easy to get up and go to the market just to buy a product, and once you are there, you may not know where the thing you want is sold.
+
+I have noticed that in countries like China and the United States, people order what they need directly from their phones without going out. The same is already true in parts of Africa: in Rwanda, for example, I have seen that people can stay at home and order what they want. So I decided to build a website where people in Chad can see products online from their house and order them if they want.
+
+The idea is that a seller in any city can show their products to people across the country, reach more customers and get a fair price. A buyer can type the name of what they want, see who sells it and at what price, compare many sellers' products from their phone, choose the best option, and contact the seller directly to buy it.
+
+The first version of the project also set four goals that still guide it: bring producers and buyers onto one platform, build trust through profiles, ratings, reviews and reporting, make ordering quick with clear listings and a simple checkout, and let people use the app in the language they are most comfortable with. This version covers the first three, and translations are the next step.
 
 ## How the app approaches the problem
 
-**Being found.** Sellers create listings with a photo, a price per unit, the quantity they have and the town the product comes from. Buyers can browse by category, search, filter by price, town and availability, or ask the assistant in their own words, for example "fish under 3 000 CFA".
+**Being seen from any town.** Sellers create listings with a photo, a price per unit, the quantity they have and the town the product comes from. Once a listing is published, buyers anywhere in the country can find it, not only people who live nearby.
+
+**Finding and comparing.** Instead of walking around a market without knowing where a product is sold, a buyer types what they want and sees every matching listing with its price, stock and town. Results can be filtered by category, price, town and availability, and sorted by price or by the seller's rating, so it is easy to compare and choose. Buyers can also ask the assistant in their own words, for example "fish under 3 000 CFA".
 
 **Trust.** Every seller has a public page with their listings, rating, number of delivered orders and reviews. A review can only come from a buyer whose order was delivered, and only once per order, so ratings reflect real sales. Anyone can report a listing or a seller, and admins can take listings down or suspend accounts. Phone numbers stay private until two people have an order together.
 
 **Talking before and after buying.** Buyers and sellers chat in real time, with photos, typing indicators, online status and read receipts. Each conversation also shows the listings being discussed and the orders between the two people, so a question about delivery stays next to the order it is about.
 
-**Ordering.** A buyer can order from several sellers in one checkout. Each seller receives a separate order, accepts it, marks it ready and then delivered, and the buyer sees every step as it happens. The buyer can cancel until the seller accepts, and the seller can cancel until the order is ready; in both cases the stock goes back on sale. Payment is cash on delivery, because online payment was deliberately left out of this version.
+**Ordering from home.** A buyer can order without leaving home, even from several sellers in one checkout. Each seller receives a separate order, accepts it, marks it ready and then delivered, and the buyer sees every step as it happens. The buyer can cancel until the seller accepts, and the seller can cancel until the order is ready; in both cases the stock goes back on sale. Payment is cash on delivery, because online payment was deliberately left out of this version.
 
 **Selling.** The seller dashboard shows new orders waiting for an answer, sales over the last 30 days, and every listing with its stock, which the seller can change in place. While writing a listing, the seller sees a preview of how it will look to buyers.
 
 **Asking the assistant.** The assistant uses Google's Gemini API to answer questions about products and farming, and it searches the live catalog to show matching listings. It runs on Gemini's free tier, which is slow at busy times and allows only a small number of requests per day, so when Gemini is unavailable, the assistant still answers product questions with a plain catalog search.
 
-**Phones first.** The screens were designed for a phone before a computer: a bottom tab bar, filters and dialogs that slide up from the bottom, a full-screen chat, and an "Add to cart" button that stays within reach.
+**Phones first.** Since the point is that people can order from their phone, the screens were designed for a phone before a computer: a bottom tab bar, filters and dialogs that slide up from the bottom, a full-screen chat, and an "Add to cart" button that stays within reach.
 
 ## The first version, and why I rebuilt it
 
@@ -44,7 +52,7 @@ I rebuilt it from scratch with the same technologies. In this version:
 Toumaï Market is a prototype that runs on free hosting with demo data. Before it could serve real buyers and sellers, it needs:
 
 - online payment, since every order is currently paid in cash on delivery;
-- French and Arabic, which the first version had and this one does not have yet;
+- French and Arabic, Chad's official languages, which the first version had and this one does not have yet;
 - email verification and password reset by email;
 - permanent photo storage. Supabase Storage is supported but has to be configured; without it, uploaded photos disappear when the free server restarts;
 - paid hosting and a paid Gemini key. Free Render services go to sleep after 15 minutes without visitors, free Render databases are deleted after a limited time (30 days when this was written), and the free Gemini tier only answers a few dozen questions a day.

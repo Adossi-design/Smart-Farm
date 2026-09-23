@@ -85,7 +85,7 @@ function Hero({ listingCount, sellerCount }) {
         <div className="animate-fade-up">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-leaf-100 ring-1 ring-inset ring-white/15">
             <Sprout className="h-3.5 w-3.5 text-leaf-300" aria-hidden />
-            A marketplace for local food
+            Local food from across Chad
           </span>
           <h1 className="mt-6 font-display text-[2.6rem] font-semibold leading-[1.03] tracking-tight text-white sm:text-6xl">
             Buy fresh food
@@ -93,7 +93,7 @@ function Hero({ listingCount, sellerCount }) {
             <span className="font-medium italic text-leaf-300">directly from local producers.</span>
           </h1>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-leaf-100/85">
-            Farmers, fishers and food producers list what they have for sale. You order from them, agree on delivery in the chat and pay in cash when your order arrives.
+            Farmers, fishers and food producers across Chad list what they have for sale. You can compare prices from your phone, order without going to the market, and pay in cash when your order arrives.
           </p>
           <HeroSearch />
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
@@ -279,7 +279,7 @@ function SellerCta() {
       <div className="grid items-stretch lg:grid-cols-2">
         <div className="relative z-10 px-6 py-12 sm:px-12 lg:py-16">
           <p className="eyebrow">For farmers and producers</p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Sell directly to buyers, without a middleman</h2>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Sell to buyers all over Chad, not only in your town</h2>
           <ul className="mt-6 space-y-3 text-sage-800">
             {[
               'List your products with photos, a price and how much you have',

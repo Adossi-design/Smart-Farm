@@ -17,7 +17,7 @@ const CATEGORY_GUIDE = Object.entries(CATEGORY_LABELS)
   .map(([id, label]) => `${id} = "${label}"`)
   .join(', ');
 
-const SYSTEM_PROMPT = `You are the Toumaï Market assistant, built into an online marketplace where local farmers, fishers, butchers and food producers sell directly to buyers. Prices are in CFA francs.
+const SYSTEM_PROMPT = `You are the Toumaï Market assistant, built into an online marketplace in Chad where local farmers, fishers, butchers and food producers sell directly to buyers. Prices are in CFA francs.
 
 What you do:
 - Help buyers find products, compare options and understand prices. Whenever the user asks what is for sale, about availability, prices, or a kind of product, call search_products first and answer only from its results. Never invent listings, prices, sellers or stock.

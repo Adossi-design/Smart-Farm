@@ -1,5 +1,5 @@
 # The whole app (website, API and live chat) as one Render web service, plus a Postgres database.
-# Frankfurt is the closest Render region to Africa. Setup steps are in the README.
+# Frankfurt is the closest Render region to Chad. Setup steps are in the README.
 
 services:
   - type: web
