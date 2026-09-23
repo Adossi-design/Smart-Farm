@@ -1,0 +1,25 @@
+{
+  "name": "toumai-market",
+  "private": true,
+  "description": "Marketplace connecting local farmers and food producers with buyers.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c green,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "test": "npm test -w server",
+    "lint": "npm run lint -w client",
+    "seed": "npm run seed -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.17"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}
