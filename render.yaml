@@ -1,0 +1,38 @@
+# Render Blueprint: the whole app (website, API and live chat) as one web service, plus a Postgres database.
+# In Render: New → Blueprint → pick this repository and branch. You'll be asked for the values marked sync: false.
+# Frankfurt is the Render region closest to Chad.
+
+services:
+  - type: web
+    name: toumai-market
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w client
+    startCommand: npm start -w server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: toumai-db
+          property: connectionString
+      # Free key from https://aistudio.google.com/apikey
+      - key: GEMINI_API_KEY
+        sync: false
+      # Demo sellers, listings and orders for testing. Set to "false" before real users arrive.
+      - key: SEED_DEMO_DATA
+        value: "true"
+      # Password for the demo accounts (at least 12 characters). Keep it private: it includes admin@demo.test.
+      - key: SEED_PASSWORD
+        sync: false
+
+databases:
+  - name: toumai-db
+    plan: free
+    region: frankfurt
