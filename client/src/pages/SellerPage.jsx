@@ -162,7 +162,7 @@ export default function SellerPage() {
   const seller = profile.data;
   const isMe = me?.id === seller.id;
   const stats = [
-    [seller.ratingCount ? Number(seller.ratingAvg).toFixed(1) : '—', seller.ratingCount ? `${seller.ratingCount} reviews` : 'No reviews yet'],
+    [seller.ratingCount ? Number(seller.ratingAvg).toFixed(1) : 'New', seller.ratingCount ? `${seller.ratingCount} reviews` : 'No reviews yet'],
     [formatNumber(seller.deliveredOrders || 0), 'orders delivered'],
     [formatNumber(seller.activeListings), 'live listings']
   ];

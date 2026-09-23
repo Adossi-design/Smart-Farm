@@ -53,7 +53,7 @@ export const Product = sequelize.define(
     name: { type: DataTypes.STRING(120), allowNull: false },
     description: { type: DataTypes.TEXT },
     category: { type: DataTypes.STRING(32), allowNull: false, validate: oneOf(CATEGORIES) },
-    // Whole CFA francs — the currency has no subunit.
+    // Whole CFA francs, since the currency has no subunit.
     price: { type: DataTypes.INTEGER, allowNull: false, validate: { min: 1 } },
     unit: { type: DataTypes.STRING(16), allowNull: false, defaultValue: 'kg', validate: oneOf(UNITS) },
     stock: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0, validate: { min: 0 } },

@@ -333,7 +333,7 @@ export default function ProductPage() {
             ['Category', category.label],
             ['Sold per', product.unit],
             ['Available', product.stock > 0 ? `${formatNumber(product.stock)} ${product.unit}` : 'Sold out'],
-            ['Location', product.location || '—'],
+            ['Location', product.location || 'Not specified'],
             ['Listed', timeAgo(product.createdAt)],
             ['Payment', 'Cash on delivery']
           ].map(([label, value]) => (

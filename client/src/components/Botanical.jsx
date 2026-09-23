@@ -32,7 +32,7 @@ export function Leaf({ className, veins = true }) {
   );
 }
 
-/** A stem with alternating leaves — the main decorative motif. */
+/** A stem with alternating leaves, the main decorative motif. */
 export function Sprig({ className, veins = true }) {
   return (
     <svg viewBox="0 0 120 240" className={className} aria-hidden>

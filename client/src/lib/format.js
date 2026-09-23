@@ -30,7 +30,7 @@ export function timeAgo(value) {
 export const formatCompact = (value) =>
   new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(value ?? 0);
 
-/** "Today", "Yesterday" or a date — for message and timeline separators. */
+/** "Today", "Yesterday" or a date, for message and timeline separators. */
 export function dayLabel(value) {
   const date = new Date(value);
   const today = new Date();

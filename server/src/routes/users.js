@@ -10,7 +10,7 @@ import { deleteImage, saveImage } from '../services/storage.js';
 import { BCRYPT_ROUNDS } from './auth.js';
 import { idSchema, pagination, paginated } from './helpers.js';
 
-// Mounted at /api/me — the signed-in user's own account.
+// Mounted at /api/me: the signed-in user's own account.
 export const meRouter = Router();
 meRouter.use(requireAuth);
 
@@ -118,7 +118,7 @@ async function deliveredSeries(sellerId, days) {
   return series;
 }
 
-// Mounted at /api/users — public profiles.
+// Mounted at /api/users: public profiles.
 export const usersRouter = Router();
 
 const sellersQuery = z.object({

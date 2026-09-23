@@ -284,7 +284,7 @@ function SellerCta() {
             {[
               'List your products with photos, a price and how much you have',
               'Receive orders and chat with buyers in one place',
-              'No fees — buyers pay you directly on delivery'
+              'No fees, and buyers pay you directly on delivery'
             ].map((point) => (
               <li key={point} className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-leaf-600 text-white">
@@ -414,7 +414,7 @@ function FilterPanel({ filters, onApply }) {
           <h3 className="mb-2 text-sm font-semibold text-leaf-950">Price per unit (CFA)</h3>
           <div className="flex items-center gap-2">
             <Input type="number" min="0" inputMode="numeric" placeholder="Min" value={draft.minPrice} onChange={(e) => setDraft({ ...draft, minPrice: e.target.value })} aria-label="Minimum price" />
-            <span className="text-sage-400">–</span>
+            <span className="text-sage-400">to</span>
             <Input type="number" min="0" inputMode="numeric" placeholder="Max" value={draft.maxPrice} onChange={(e) => setDraft({ ...draft, maxPrice: e.target.value })} aria-label="Maximum price" />
           </div>
         </div>
@@ -451,7 +451,7 @@ function ResultsView({ filters, update, clearAll }) {
 
   const items = results.data?.pages.flatMap((page) => page.items) || [];
   const total = results.data?.pages[0]?.total ?? 0;
-  const title = filters.q ? `“${filters.q}”` : filters.category ? categoryMeta(filters.category).label : 'All fresh products';
+  const title = filters.q ? `“${filters.q}”` : filters.category ? categoryMeta(filters.category).label : 'All products';
 
   const chips = [
     filters.q && { key: 'q', label: `“${filters.q}”` },
@@ -459,7 +459,7 @@ function ResultsView({ filters, update, clearAll }) {
     (filters.minPrice || filters.maxPrice) && {
       key: 'price',
       label: filters.minPrice && filters.maxPrice
-        ? `${formatCFA(filters.minPrice)} – ${formatCFA(filters.maxPrice)}`
+        ? `${formatCFA(filters.minPrice)} to ${formatCFA(filters.maxPrice)}`
         : filters.minPrice
           ? `From ${formatCFA(filters.minPrice)}`
           : `Up to ${formatCFA(filters.maxPrice)}`

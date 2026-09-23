@@ -278,7 +278,7 @@ export default function Assistant({ raised, hideOnPhone }) {
                 ))}
               </div>
             </div>
-            {slow && <p className="pl-9 text-xs text-sage-500">Still working on it — the AI service can be slow at busy times.</p>}
+            {slow && <p className="pl-9 text-xs text-sage-500">Still working on it. The AI service can be slow at busy times.</p>}
           </div>
         )}
 

@@ -39,7 +39,7 @@ function QuickAdd({ product }) {
         'pointer-events-auto absolute bottom-3 right-3 flex h-10 min-w-10 items-center justify-center rounded-full px-2 shadow-lift transition-all hover:scale-105 disabled:hover:scale-100',
         inCart ? 'bg-leaf-600 text-white' : 'bg-white text-leaf-700 hover:bg-leaf-600 hover:text-white'
       )}
-      aria-label={inCart ? `${inCart} in cart — add one more ${product.name}` : `Add ${product.name} to cart`}
+      aria-label={inCart ? `${inCart} in cart, add one more ${product.name}` : `Add ${product.name} to cart`}
     >
       {inCart ? (
         <span key={bump} className="animate-pop text-sm font-bold">

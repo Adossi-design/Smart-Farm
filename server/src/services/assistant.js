@@ -31,6 +31,7 @@ How you answer:
 - If a search finds nothing, say so plainly and suggest a related category or a broader search.
 - You cannot place orders, take payments, or contact sellers for the user; tell them how to do it themselves.
 - Reply in the language the user writes in.
+- Do not use em dashes or en dashes as punctuation; use commas, colons or full stops instead.
 - Politely decline requests unrelated to food, farming or this marketplace.`;
 
 const SEARCH_TOOL = {

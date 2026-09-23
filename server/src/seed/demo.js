@@ -58,10 +58,10 @@ const listings = [
   ['amina', 'Vine tomatoes', 'vegetables', 600, 'kg', 120, 'tomatoes', 'Firm, deep-red tomatoes picked on the vine this morning. Perfect for sauces and salads.'],
   ['amina', 'Red onions', 'vegetables', 450, 'kg', 200, 'red-onions', 'Dry-cured red onions with a mild, sweet bite. They keep for weeks in a cool, dry place.'],
   ['amina', 'Fresh okra', 'vegetables', 700, 'kg', 40, 'okra', 'Tender young okra pods, ideal for gombo sauce. Harvested every two days.'],
-  ['amina', 'Hot chili peppers', 'spices-herbs', 1500, 'kg', 25, 'chili-peppers', 'Small, fiery red chilies. Sold fresh — ask about dried chilies for storage.'],
+  ['amina', 'Hot chili peppers', 'spices-herbs', 1500, 'kg', 25, 'chili-peppers', 'Small, fiery red chilies, sold fresh. Ask about dried chilies for storage.'],
   ['amina', 'Green beans', 'vegetables', 900, 'kg', 60, 'green-beans', 'Crisp, stringless green beans, picked young.'],
   ['amina', 'Mangoes', 'fruits', 250, 'piece', 300, 'mangoes', 'Sweet Amélie mangoes, in season now. Discount on 50 or more.'],
-  ['amina', 'Watermelons', 'fruits', 1500, 'piece', 4, 'watermelons', 'Large, sweet watermelons, 6–8 kg each. Last few of the season.'],
+  ['amina', 'Watermelons', 'fruits', 1500, 'piece', 4, 'watermelons', 'Large, sweet watermelons, 6 to 8 kg each. Last few of the season.'],
   ['moussa', 'Pearl millet', 'grains', 18000, 'bag', 30, 'pearl-millet', "50 kg bags of cleaned pearl millet from this season's harvest."],
   ['moussa', 'Shelled groundnuts', 'legumes', 900, 'kg', 150, 'groundnuts', 'Hand-shelled groundnuts, great for roasting, paste or oil.'],
   ['moussa', 'White sesame seeds', 'seeds', 1200, 'kg', 80, 'sesame', 'Cleaned white sesame, ready for cooking, pressing or planting.'],
@@ -72,7 +72,7 @@ const listings = [
   ['fatime', 'Smoked fish', 'fish', 2500, 'kg', 50, 'smoked-fish', 'Traditionally smoked over wood. Keeps for weeks without a fridge.'],
   ['fatime', 'Fresh cow milk', 'dairy-eggs', 600, 'litre', 40, 'milk', 'Collected every morning. Please bring your own container.'],
   ['fatime', 'Farm eggs', 'dairy-eggs', 1800, 'dozen', 25, 'eggs', 'Free-range eggs from hens raised on grain and greens.'],
-  ['oumar', 'Sahel goats', 'livestock', 45000, 'piece', 12, 'goat', 'Healthy, vaccinated Sahel goats, 1–2 years old. Delivery around Abéché.'],
+  ['oumar', 'Sahel goats', 'livestock', 45000, 'piece', 12, 'goat', 'Healthy, vaccinated Sahel goats, 1 to 2 years old. Delivery around Abéché.'],
   ['oumar', 'Fresh beef', 'meat', 3200, 'kg', 80, 'beef', 'Fresh beef from grass-fed zebu, cut to order.'],
   ['achta', 'Dried hibiscus (karkanji)', 'spices-herbs', 2000, 'kg', 45, 'hibiscus', 'Deep-red dried hibiscus calyces for karkanji juice and tea.'],
   ['achta', 'Dates', 'fruits', 2500, 'kg', 70, 'dates', 'Soft, sweet dates from the oases of the north.'],
@@ -142,7 +142,7 @@ const chats = [
       ['kaltouma', 26, 'Hello Amina! Are the vine tomatoes still available? I need about 10 kg for Saturday.', { product: 0 }],
       ['amina', 25.5, 'Yes, picked fresh this morning. I can deliver to your area on Saturday before noon.'],
       ['kaltouma', 25, "Perfect, I'll place the order now. Could you add 2 kg of okra too?"],
-      ['amina', 4, "Of course. Here is today's harvest — I'll keep the best ones for you.", { image: 'tomatoes' }]
+      ['amina', 4, "Of course. Here is today's harvest. I'll keep the best ones for you.", { image: 'tomatoes' }]
     ]
   ],
   [

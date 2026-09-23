@@ -423,7 +423,7 @@ export default function SellerDashboard() {
           <Kpi
             icon={Star}
             label="Your rating"
-            value={s.ratingCount ? Number(s.ratingAvg).toFixed(1) : '—'}
+            value={s.ratingCount ? Number(s.ratingAvg).toFixed(1) : 'New'}
             hint={s.ratingCount ? `${s.ratingCount} reviews` : 'No reviews yet'}
             tone="sun"
           />
