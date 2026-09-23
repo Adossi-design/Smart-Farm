@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-sage-50 font-sans text-sage-900 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-leaf-950;
+  }
+  ::selection {
+    @apply bg-leaf-200 text-leaf-950;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-leaf-500 ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .field-input {
+    @apply block w-full rounded-xl border border-sage-300 bg-white px-3.5 py-2.5 text-[15px] text-leaf-950 shadow-sm shadow-leaf-950/[0.02]
+      placeholder:text-sage-400 transition-shadow
+      focus:border-leaf-500 focus:outline-none focus:ring-4 focus:ring-leaf-500/15
+      disabled:bg-sage-100 disabled:text-sage-500;
+  }
+  .field-input-invalid {
+    @apply border-clay-400 focus:border-clay-500 focus:ring-clay-500/15;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-leaf-600;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
