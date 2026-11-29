@@ -54,8 +54,7 @@ Toumaï Market is a prototype that runs on free hosting with demo data. Before i
 - online payment, since every order is currently paid in cash on delivery;
 - French and Arabic, Chad's official languages, which the first version had and this one does not have yet;
 - email verification and password reset by email;
-- permanent photo storage. Supabase Storage is supported but has to be configured; without it, uploaded photos disappear when the free server restarts;
-- paid hosting and a paid Gemini key. Free Render services go to sleep after 15 minutes without visitors, free Render databases are deleted after a limited time (30 days when this was written), and the free Gemini tier only answers a few dozen questions a day.
+- paid hosting and a paid Gemini key. Free Render services go to sleep after 15 minutes without visitors, free Supabase projects are paused after a period without activity, and the free Gemini tier only answers a few dozen questions a day.
 
 ## How it is built
 
@@ -99,7 +98,7 @@ server/              Express API
   src/scripts/       seed, migrate, create-admin
   seed-data/         Photos used by the demo data
   test/              API and live-event tests
-render.yaml          Deployment to Render
+render.yaml          Deployment to Render, with Supabase
 ```
 
 ## Running it locally
@@ -159,29 +158,35 @@ The tests use an in-memory SQLite database by default. To run them against Postg
 
 ## Deploying to Render
 
-[render.yaml](render.yaml) describes the whole deployment: one web service for the website, API and live chat, and a free Postgres database, both in Render's Frankfurt region.
+[render.yaml](render.yaml) describes the deployment: one web service in Render's Frankfurt region for the website, API and live chat. The database and uploaded photos are kept in [Supabase](https://supabase.com).
 
-1. Sign in to [Render](https://render.com) with GitHub.
-2. Click **New**, choose **Blueprint**, then select this repository and the branch to deploy.
-3. When Render asks, enter your `GEMINI_API_KEY` and a `SEED_PASSWORD` of at least 12 characters. The seed password becomes the password of every demo account, including `admin@demo.test`, so keep it private.
-4. Wait for the first deploy, which takes a few minutes, then open the service's `onrender.com` address.
+1. Create a Supabase project, or use one you already have. The app talks to Postgres directly, so turn off the project's **Data API** to keep the tables from being readable through it.
+2. In **Storage**, create a public bucket, for example `uploads`, or pick a public one you already have.
+3. Sign in to [Render](https://render.com) with GitHub.
+4. Click **New**, choose **Blueprint**, then select this repository and the branch to deploy.
+5. When Render asks, enter:
+   - `DATABASE_URL`: the **Session pooler** connection string from Supabase's **Connect** button, with the database password filled in;
+   - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: from the Supabase project's API settings;
+   - `SUPABASE_STORAGE_BUCKET`: the bucket's name;
+   - `GEMINI_API_KEY`: your Gemini key;
+   - `SEED_PASSWORD`: at least 12 characters. It becomes the password of every demo account, including `admin@demo.test`, so keep it private.
+6. Wait for the first deploy, which takes a few minutes, then open the service's `onrender.com` address.
 
 The server applies database migrations every time it starts. Before real users arrive:
 
 - set `SEED_DEMO_DATA` to `false`;
-- add the `SUPABASE_*` variables so photos are kept;
 - create your own admin account by running `create-admin` from your computer against the production database.
 
-To create the admin account, copy the database's **External Database URL** from Render, then run the following in the repository folder (PowerShell shown; see [Scripts](#scripts) for Bash):
+To create the admin account, use the same Supabase connection string and run the following in the repository folder (PowerShell shown; see [Scripts](#scripts) for Bash):
 
 ```powershell
-$env:DATABASE_URL = 'postgres://…external URL…'; $env:DATABASE_SSL = 'true'; $env:ADMIN_PASSWORD = 'a-long-password'
+$env:DATABASE_URL = 'postgres://…Supabase connection string…'; $env:DATABASE_SSL = 'true'; $env:ADMIN_PASSWORD = 'a-long-password'
 npm run create-admin -w server -- you@example.com "Your Name"
 ```
 
 Close that terminal afterwards so that later commands do not point at the production database.
 
-**Railway** works the same way: create a Postgres database and one service from this repository, with the build command `npm ci --include=dev && npm run build -w client`, the start command `npm start -w server`, and the same variables.
+**Railway** works the same way: create one service from this repository, with the build command `npm ci --include=dev && npm run build -w client`, the start command `npm start -w server`, and the same variables.
 
 ## Configuration
 

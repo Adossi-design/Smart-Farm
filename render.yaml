@@ -1,4 +1,4 @@
-# The whole app (website, API and live chat) as one Render web service, plus a Postgres database.
+# The whole app (website, API and live chat) as one Render web service, with Supabase for data and photos.
 # Frankfurt is the closest Render region to Chad. Setup steps are in the README.
 
 services:
@@ -17,10 +17,18 @@ services:
         value: "22"
       - key: JWT_SECRET
         generateValue: true
+      # Supabase "Session pooler" connection string
       - key: DATABASE_URL
-        fromDatabase:
-          name: toumai-db
-          property: connectionString
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      # Supabase Storage keeps uploaded photos; the bucket must be public
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        sync: false
       # Free key from https://aistudio.google.com/apikey
       - key: GEMINI_API_KEY
         sync: false
@@ -30,8 +38,3 @@ services:
       # Password for the demo accounts (at least 12 characters). Keep it private: it includes admin@demo.test.
       - key: SEED_PASSWORD
         sync: false
-
-databases:
-  - name: toumai-db
-    plan: free
-    region: frankfurt
