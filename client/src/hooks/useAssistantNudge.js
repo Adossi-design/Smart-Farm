@@ -8,7 +8,12 @@ const USED_KEY = 'toumai.assistant.opened';
 const STRUGGLE_EVENT = 'toumai:struggling';
 
 const ARRIVAL_MS = 2500;
-const VISIBLE_MS = 4500;
+// Matches the "word" animation: each word starts a little after the one before, then comes and goes twice
+const WORD_STAGGER_MS = 300;
+const WORD_ROUNDS_MS = 6800;
+// Time the button stays closed between two messages
+const REST_MS = 1500;
+const COME_BACK_MS = 18_000;
 const HELLO_GAP_MS = 12_000;
 const FIND_GAP_MS = 30_000;
 const GAP_AFTER_USE_MS = 60_000;
@@ -29,7 +34,11 @@ export function useAssistantNudge(open) {
   const [message, setMessage] = useState(HELLO);
   const [speaking, setSpeaking] = useState(false);
   const shownAt = useRef({ any: 0, find: 0 });
+  const [turn, setTurn] = useState(0);
   const hideTimer = useRef(null);
+  const restTimer = useRef(null);
+  const busy = useRef(false);
+  const queued = useRef(null);
   const moves = useRef([]);
   const lastKey = useRef(null);
   const scrolled = useRef({ y: 0, total: 0, leg: 0, direction: 0, turns: [] });
@@ -42,17 +51,49 @@ export function useAssistantNudge(open) {
     const used = session.get(USED_KEY);
     const finding = text === FIND;
     const since = Date.now() - shownAt.current[finding ? 'find' : 'any'];
+    // The longer offer may follow a short greeting; its own gap is what limits it
     if (since < (used ? GAP_AFTER_USE_MS : finding ? FIND_GAP_MS : HELLO_GAP_MS)) return;
-    shownAt.current.any = Date.now();
-    if (finding) shownAt.current.find = Date.now();
-    setMessage(text);
-    setSpeaking(true);
+
+    // Never swap the words on screen: the offer of help waits until the current message has gone
+    if (busy.current) {
+      if (finding && busy.current !== FIND) queued.current = FIND;
+      return;
+    }
+
+    const show = (next) => {
+      busy.current = next;
+      shownAt.current.any = Date.now();
+      if (next === FIND) shownAt.current.find = Date.now();
+      setMessage(next);
+      setTurn((count) => count + 1);
+      setSpeaking(true);
+      const visibleFor = next.split(' ').length * WORD_STAGGER_MS + WORD_ROUNDS_MS;
+      hideTimer.current = setTimeout(() => {
+        setSpeaking(false);
+        restTimer.current = setTimeout(() => {
+          busy.current = false;
+          const waiting = queued.current;
+          queued.current = null;
+          if (waiting && !openRef.current) show(waiting);
+        }, REST_MS);
+      }, visibleFor);
+    };
+    show(text);
+  }, []);
+
+  const quiet = useCallback(() => {
     clearTimeout(hideTimer.current);
-    hideTimer.current = setTimeout(() => setSpeaking(false), VISIBLE_MS);
+    clearTimeout(restTimer.current);
+    busy.current = false;
+    queued.current = null;
+    setSpeaking(false);
   }, []);
 
   useEffect(() => {
     const arrival = session.get(USED_KEY) ? undefined : setTimeout(() => !shownAt.current.any && speak(HELLO), ARRIVAL_MS);
+
+    // Comes back now and then even when the page is still; speak() keeps it from being too frequent
+    const comeBack = setInterval(() => !document.hidden && speak(HELLO), COME_BACK_MS);
 
     const onScroll = () => {
       const s = scrolled.current;
@@ -82,11 +123,12 @@ export function useAssistantNudge(open) {
     window.addEventListener(STRUGGLE_EVENT, onStruggle);
     return () => {
       clearTimeout(arrival);
-      clearTimeout(hideTimer.current);
+      clearInterval(comeBack);
+      quiet();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener(STRUGGLE_EVENT, onStruggle);
     };
-  }, [speak]);
+  }, [speak, quiet]);
 
   // Several searches, or hopping between pages, also count as having trouble
   useEffect(() => {
@@ -105,9 +147,9 @@ export function useAssistantNudge(open) {
   useEffect(() => {
     if (open) {
       session.set(USED_KEY, true);
-      setSpeaking(false);
+      quiet();
     }
-  }, [open]);
+  }, [open, quiet]);
 
-  return { message, speaking };
+  return { message, speaking, turn };
 }

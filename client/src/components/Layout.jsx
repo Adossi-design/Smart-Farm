@@ -24,6 +24,7 @@ import { cx } from '../lib/cx';
 import Assistant from './Assistant';
 import { BrandMark } from './Botanical';
 import CartDrawer from './CartContents';
+import ScrollProgress from './ScrollProgress';
 import { Avatar, ButtonLink, Spinner } from './ui';
 
 function Logo({ light }) {
@@ -261,6 +262,7 @@ function Header({ showMobileSearch }) {
           <SearchBox />
         </div>
       )}
+      <ScrollProgress />
     </header>
   );
 }
