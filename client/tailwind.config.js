@@ -71,12 +71,21 @@ export default {
         '4xl': '2rem'
       },
       keyframes: {
+        // One word arrives, stays long enough to read, leaves, then comes back
+        word: {
+          '0%': { opacity: 0, transform: 'translateY(9px) scale(0.8)' },
+          '10%': { opacity: 1, transform: 'translateY(-2px) scale(1.08)' },
+          '15%, 80%': { opacity: 1, transform: 'none' },
+          '90%, 100%': { opacity: 0, transform: 'translateY(-9px)' }
+        },
         'fade-up': { from: { opacity: 0, transform: 'translateY(8px)' }, to: { opacity: 1, transform: 'none' } },
         'slide-in': { from: { transform: 'translateX(100%)' }, to: { transform: 'none' } },
         'sheet-up': { from: { transform: 'translateY(100%)' }, to: { transform: 'none' } },
         pop: { '0%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.25)' }, '100%': { transform: 'scale(1)' } }
       },
       animation: {
+        word: 'word 3.4s ease-in-out 2 both',
+        'word-loop': 'word 3.4s ease-in-out infinite both',
         'fade-up': 'fade-up 0.35s ease-out both',
         'slide-in': 'slide-in 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
         'sheet-up': 'sheet-up 0.3s cubic-bezier(0.22, 1, 0.36, 1)',

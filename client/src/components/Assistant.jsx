@@ -123,7 +123,7 @@ export default function Assistant({ raised, hideOnPhone }) {
   }, [messages]);
 
   // The button stretches to offer help; the hook decides when, based on how the visitor is browsing
-  const { message, speaking } = useAssistantNudge(open);
+  const { message, speaking, turn } = useAssistantNudge(open);
   const [hovered, setHovered] = useState(false);
   const openChat = () => {
     setHovered(false);
@@ -206,7 +206,16 @@ export default function Assistant({ raised, hideOnPhone }) {
         {/* The button is anchored on the right, so widening this column slides the icon to the left */}
         <span className={cx('grid transition-[grid-template-columns] duration-500 ease-out motion-reduce:transition-none', expanded ? 'grid-cols-[1fr]' : 'grid-cols-[0fr]')}>
           <span className="overflow-hidden whitespace-nowrap">
-            <span className={cx('block pl-2.5 pr-2 transition-opacity duration-300', expanded ? 'opacity-100 delay-150' : 'opacity-0')}>{message}</span>
+            <span className={cx('block pl-2.5 pr-2 transition-opacity duration-300', expanded ? 'opacity-100 delay-150' : 'opacity-0')}>
+              {message.split(' ').map((word, index) => (
+                <Fragment key={`${turn}-${index}`}>
+                  {index > 0 && ' '}
+                  <span className={cx('inline-block motion-reduce:animate-none', hovered ? 'animate-word-loop' : 'animate-word')} style={{ animationDelay: `${300 + index * 300}ms` }}>
+                    {word}
+                  </span>
+                </Fragment>
+              ))}
+            </span>
           </span>
         </span>
       </button>

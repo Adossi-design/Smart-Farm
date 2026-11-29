@@ -22,6 +22,7 @@ import heroMangoes from '../assets/hero-mangoes.webp';
 import heroTomatoes from '../assets/hero-tomatoes.webp';
 import { LeafPattern, Sprig } from '../components/Botanical';
 import ProductCard, { ProductCardSkeleton } from '../components/ProductCard';
+import Reveal from '../components/Reveal';
 import {
   Avatar,
   Button,
@@ -150,9 +151,9 @@ function Hero({ listingCount, sellerCount }) {
         <div className="relative ml-auto h-[320px] w-full max-w-[600px] lg:h-[350px] 2xl:max-w-none">
           <Sprig className="pointer-events-none absolute -left-9 -top-3 h-32 -rotate-[24deg] text-leaf-700" />
           <div className="relative grid h-full grid-cols-[1.2fr_1fr] grid-rows-2 gap-3" aria-hidden>
-            <img src={heroTomatoes} alt="" className="row-span-2 h-full min-h-0 w-full rounded-3xl rounded-tl-[5rem] object-cover shadow-pop" />
-            <img src={heroMangoes} alt="" className="h-full min-h-0 w-full rounded-3xl rounded-tr-[5rem] object-cover shadow-pop" />
-            <img src={heroChili} alt="" className="h-full min-h-0 w-full rounded-3xl rounded-br-[5rem] object-cover shadow-pop" />
+            <img src={heroTomatoes} alt="" className="drift-up row-span-2 h-full min-h-0 w-full rounded-3xl rounded-tl-[5rem] object-cover shadow-pop" />
+            <img src={heroMangoes} alt="" className="drift-down h-full min-h-0 w-full rounded-3xl rounded-tr-[5rem] object-cover shadow-pop" />
+            <img src={heroChili} alt="" className="drift-down h-full min-h-0 w-full rounded-3xl rounded-br-[5rem] object-cover shadow-pop" />
           </div>
           {listingCount > 0 && (
             <div className="absolute -bottom-3 left-4 flex animate-fade-up items-center gap-4 rounded-2xl bg-white py-3 pl-3 pr-5 text-leaf-950 shadow-pop">
@@ -202,12 +203,12 @@ function CategoryRail() {
           <Link
             key={category.value}
             to={`/?category=${category.value}`}
-            className="group flex w-[4.5rem] shrink-0 snap-start flex-col items-center gap-2 md:w-24"
+            className="group flex w-[5.25rem] shrink-0 snap-start flex-col items-center gap-2 md:w-[7.5rem] md:gap-2.5"
           >
-            <span className="h-16 w-16 overflow-hidden rounded-full bg-sage-100 ring-2 ring-transparent ring-offset-2 ring-offset-sage-50 transition group-hover:ring-leaf-300 md:h-20 md:w-20">
+            <span className="h-[4.75rem] w-[4.75rem] overflow-hidden rounded-full bg-sage-100 ring-2 ring-transparent ring-offset-2 ring-offset-sage-50 transition group-hover:ring-leaf-300 md:h-[6.5rem] md:w-[6.5rem]">
               <img src={category.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
             </span>
-            <span className="text-center text-xs font-semibold leading-tight text-leaf-950 md:text-sm">{category.label}</span>
+            <span className="text-center text-[13px] font-semibold leading-tight text-leaf-950 md:text-[15px]">{category.label}</span>
           </Link>
         ))}
       </div>
@@ -220,7 +221,12 @@ function ProductGrid({ items, loading, count = 8, className }) {
     <div className={cx('grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4', className)}>
       {loading
         ? Array.from({ length: count }, (_, i) => <ProductCardSkeleton key={i} />)
-        : items.map((product) => <ProductCard key={product.id} product={product} />)}
+        : items.map((product, index) => (
+            // Cards in the same line arrive one after another
+            <Reveal key={product.id} delay={(index % 4) * 90}>
+              <ProductCard product={product} />
+            </Reveal>
+          ))}
     </div>
   );
 }
@@ -276,7 +282,7 @@ export function HowItWorks() {
       <SectionHeader eyebrow="How it works" title="Ordering takes three steps" />
       <div className="grid gap-2.5 md:grid-cols-3 md:gap-4">
         {steps.map(([Icon, title, text], index) => (
-          <div key={title} className="relative flex gap-4 overflow-hidden rounded-3xl border border-sage-200/80 bg-white p-4 shadow-card md:block md:p-6">
+          <Reveal key={title} delay={index * 140} className="relative flex gap-4 overflow-hidden rounded-3xl border border-sage-200/80 bg-white p-4 shadow-card md:block md:p-6">
             <Sprig className="pointer-events-none absolute -right-6 -top-6 hidden h-28 rotate-[35deg] text-leaf-50 md:block" veins={false} />
             <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-leaf-600 text-white md:h-12 md:w-12">
               <Icon className="h-5 w-5" aria-hidden />
@@ -286,7 +292,7 @@ export function HowItWorks() {
               <h3 className="font-display text-lg font-semibold md:mt-1 md:text-xl">{title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-sage-600 md:mt-2">{text}</p>
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -295,7 +301,7 @@ export function HowItWorks() {
 
 export function SellerCta() {
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-leaf-100 md:rounded-[2.5rem]">
+    <Reveal as="section" className="relative overflow-hidden rounded-3xl bg-leaf-100 md:rounded-[2.5rem]">
       <div className="grid items-stretch lg:grid-cols-2">
         <div className="relative z-10 px-5 py-7 md:px-12 md:py-12 lg:py-16">
           <p className="eyebrow">For farmers and producers</p>
@@ -325,7 +331,7 @@ export function SellerCta() {
           <div className="absolute inset-0 bg-gradient-to-r from-leaf-100 via-leaf-100/20 to-transparent" />
         </div>
       </div>
-    </section>
+    </Reveal>
   );
 }
 
@@ -352,7 +358,7 @@ function Row({ eyebrow, title, to, children }) {
   const scroll = (direction) => scroller.current.scrollBy({ left: direction * scroller.current.clientWidth * 0.8, behavior: 'smooth' });
 
   return (
-    <section>
+    <Reveal as="section">
       <SectionHeader
         eyebrow={eyebrow}
         title={title}
@@ -383,7 +389,7 @@ function Row({ eyebrow, title, to, children }) {
       >
         {children}
       </div>
-    </section>
+    </Reveal>
   );
 }
 
@@ -438,7 +444,7 @@ function ProducerStrip() {
   });
   if (!sellers.data?.length) return null;
   return (
-    <section aria-label="Producers">
+    <Reveal as="section" aria-label="Producers">
       <h2 className="mb-3 font-display text-lg font-semibold">Meet the producers</h2>
       <div className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1">
         {sellers.data.map((seller) => (
@@ -454,7 +460,7 @@ function ProducerStrip() {
           </Link>
         ))}
       </div>
-    </section>
+    </Reveal>
   );
 }
 
