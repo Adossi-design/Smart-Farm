@@ -140,7 +140,7 @@ export default function AccountPage() {
   ].filter(Boolean);
 
   return (
-    <div className="container-page max-w-6xl py-8 sm:py-10">
+    <div className="container-page py-8 sm:py-10">
       <div className="mb-8">
         <p className="eyebrow mb-2">Account</p>
         <h1 className="font-display text-4xl font-semibold tracking-tight">Settings</h1>

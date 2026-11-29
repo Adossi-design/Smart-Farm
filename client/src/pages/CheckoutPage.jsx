@@ -67,7 +67,7 @@ export default function CheckoutPage() {
   const groups = groupBySeller(cart.items);
 
   return (
-    <div className="container-page max-w-6xl py-8 sm:py-10">
+    <div className="container-page py-8 sm:py-10">
       <Link to="/cart" className="inline-flex items-center gap-1.5 text-sm font-semibold text-sage-600 hover:text-leaf-800">
         <ArrowLeft className="h-4 w-4" aria-hidden /> Back to cart
       </Link>

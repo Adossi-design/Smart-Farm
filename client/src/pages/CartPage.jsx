@@ -23,7 +23,7 @@ export default function CartPage() {
   const sellers = groupBySeller(cart.items).length;
 
   return (
-    <div className="container-page max-w-6xl py-8 sm:py-10">
+    <div className="container-page py-8 sm:py-10">
       <PageHeader
         eyebrow="Cart"
         title="Your cart"
