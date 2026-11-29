@@ -106,3 +106,32 @@ export const QUICK_REPLIES = [
   'What is your best price for a larger order?',
   'When was this harvested?'
 ];
+
+export const FOOTER_COLUMNS = [
+  {
+    title: 'Marketplace',
+    links: [
+      ['Browse everything', '/?view=all'],
+      ['Vegetables', '/?category=vegetables'],
+      ['Fruits', '/?category=fruits'],
+      ['Fish', '/?category=fish'],
+      ['Grains & cereals', '/?category=grains']
+    ]
+  },
+  {
+    title: 'Sell',
+    links: [
+      ['Start selling', '/register?role=seller'],
+      ['Seller dashboard', '/seller'],
+      ['How it works', '/about']
+    ]
+  },
+  {
+    title: 'Your account',
+    links: [
+      ['Orders', '/orders'],
+      ['Messages', '/messages'],
+      ['Settings', '/account']
+    ]
+  }
+];

@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { RotateCcw, SendHorizontal, Sparkles, X } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAssistantNudge } from '../hooks/useAssistantNudge';
 import { api } from '../lib/api';
 import { cx } from '../lib/cx';
 import { formatCFA } from '../lib/format';
@@ -121,6 +122,14 @@ export default function Assistant({ raised, hideOnPhone }) {
     session.set(STORAGE_KEY, messages);
   }, [messages]);
 
+  // The button stretches to offer help; the hook decides when, based on how the visitor is browsing
+  const { message, speaking } = useAssistantNudge(open);
+  const [hovered, setHovered] = useState(false);
+  const openChat = () => {
+    setHovered(false);
+    setOpen(true);
+  };
+
   const chat = useMutation({
     mutationFn: (history) =>
       api('/api/assistant/chat', {
@@ -175,12 +184,17 @@ export default function Assistant({ raised, hideOnPhone }) {
   };
 
   if (!open) {
+    const expanded = speaking || hovered;
     return (
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={openChat}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
         className={cx(
-          'group fixed right-4 z-30 h-12 items-center gap-2 rounded-full bg-leaf-900 pl-3 pr-4 text-sm font-semibold text-white shadow-pop transition hover:bg-leaf-800 sm:right-6 md:bottom-6',
+          'group fixed right-4 z-30 h-12 items-center rounded-full bg-leaf-900 px-2 text-sm font-semibold text-white shadow-pop transition-colors hover:bg-leaf-800 sm:right-6 md:bottom-6',
           hideOnPhone ? 'hidden md:flex' : 'flex',
           raised ? 'bottom-24' : 'bottom-6'
         )}
@@ -189,7 +203,12 @@ export default function Assistant({ raised, hideOnPhone }) {
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sun-400 text-leaf-950 transition-transform group-hover:rotate-12">
           <Sparkles className="h-4 w-4" aria-hidden />
         </span>
-        <span className="hidden sm:inline">Ask the assistant</span>
+        {/* The button is anchored on the right, so widening this column slides the icon to the left */}
+        <span className={cx('grid transition-[grid-template-columns] duration-500 ease-out motion-reduce:transition-none', expanded ? 'grid-cols-[1fr]' : 'grid-cols-[0fr]')}>
+          <span className="overflow-hidden whitespace-nowrap">
+            <span className={cx('block pl-2.5 pr-2 transition-opacity duration-300', expanded ? 'opacity-100 delay-150' : 'opacity-0')}>{message}</span>
+          </span>
+        </span>
       </button>
     );
   }
