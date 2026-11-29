@@ -24,6 +24,7 @@ const AdminPage = lazy(() => import('./pages/AdminPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 
 const guard = (element, roles) => <RequireAuth roles={roles}>{element}</RequireAuth>;
 
@@ -52,6 +53,7 @@ export default function App() {
                     <Route path="messages/:conversationId" element={guard(<MessagesPage />)} />
                     <Route path="account" element={guard(<AccountPage />)} />
                     <Route path="admin" element={guard(<AdminPage />, ['admin'])} />
+                    <Route path="about" element={<AboutPage />} />
                     <Route path="login" element={<LoginPage />} />
                     <Route path="register" element={<RegisterPage />} />
                     <Route path="*" element={<NotFound />} />

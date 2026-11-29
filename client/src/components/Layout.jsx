@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import {
   ChevronDown,
   Home,
+  Info,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -18,9 +19,10 @@ import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { api } from '../lib/api';
+import { FOOTER_COLUMNS } from '../lib/constants';
 import { cx } from '../lib/cx';
 import Assistant from './Assistant';
-import { BrandMark, Sprig } from './Botanical';
+import { BrandMark } from './Botanical';
 import CartDrawer from './CartContents';
 import { Avatar, ButtonLink, Spinner } from './ui';
 
@@ -182,6 +184,15 @@ function Header({ showMobileSearch }) {
         <Logo />
         <SearchBox className="hidden max-w-xl flex-1 md:block" />
         <nav className="ml-auto flex items-center gap-1.5" aria-label="Main">
+          <NavLink
+            to="/about"
+            className={({ isActive }) =>
+              cx('flex h-10 w-10 items-center justify-center rounded-full md:hidden', isActive ? 'bg-leaf-50 text-leaf-700' : 'text-sage-700 hover:bg-sage-100')
+            }
+            aria-label="About Toumaï Market"
+          >
+            <Info className="h-[22px] w-[22px]" aria-hidden />
+          </NavLink>
           {user?.role === 'seller' && (
             <NavLink to="/seller" className={navPill}>
               Dashboard
@@ -307,51 +318,25 @@ function MobileTabBar() {
   );
 }
 
+// Phones have no footer, so browsing is never interrupted; the About page holds the same links
 function Footer() {
   const year = new Date().getFullYear();
-  const columns = [
-    {
-      title: 'Marketplace',
-      links: [
-        ['Browse everything', '/?view=all'],
-        ['Vegetables', '/?category=vegetables'],
-        ['Fruits', '/?category=fruits'],
-        ['Fish', '/?category=fish'],
-        ['Grains & cereals', '/?category=grains']
-      ]
-    },
-    {
-      title: 'Sell',
-      links: [
-        ['Start selling', '/register?role=seller'],
-        ['Seller dashboard', '/seller'],
-        ['How it works', '/#how-it-works']
-      ]
-    },
-    {
-      title: 'Your account',
-      links: [
-        ['Orders', '/orders'],
-        ['Messages', '/messages'],
-        ['Settings', '/account']
-      ]
-    }
-  ];
 
   return (
-    <footer className="relative mt-24 overflow-hidden bg-leaf-950 text-leaf-100">
-      <Sprig className="pointer-events-none absolute -bottom-10 right-6 h-72 rotate-12 text-leaf-900" veins={false} />
-      <Sprig className="pointer-events-none absolute -bottom-16 right-40 hidden h-56 -rotate-12 text-leaf-900 sm:block" veins={false} />
-      <div className="container-page relative grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="mt-24 hidden bg-leaf-950 text-leaf-100 md:block">
+      <div className="container-page grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 py-14">
         <div>
           <Logo light />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-leaf-200/80">
             A marketplace where farmers, fishers and food producers across Chad sell directly to the people who buy their food. Orders are paid in cash on delivery.
           </p>
+          <Link to="/about" className="mt-3 inline-block text-sm font-semibold text-white hover:text-leaf-300">
+            About Toumaï Market
+          </Link>
         </div>
-        {columns.map((column) => (
+        {FOOTER_COLUMNS.map((column) => (
           <div key={column.title}>
-            <h3 className="text-sm font-semibold text-white">{column.title}</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-white">{column.title}</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {column.links.map(([label, to]) => (
                 <li key={label}>
@@ -364,8 +349,11 @@ function Footer() {
           </div>
         ))}
       </div>
-      <div className="container-page relative flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-leaf-300/70 sm:flex-row sm:justify-between">
-        <p>© {year} Toumaï Market</p>
+      <div className="border-t border-white/10">
+        <div className="container-page flex justify-between py-6 text-xs text-leaf-300/70">
+          <p>© {year} Toumaï Market. All rights reserved.</p>
+          <p>Payment in cash on delivery</p>
+        </div>
       </div>
     </footer>
   );

@@ -14,7 +14,7 @@ import {
   Sprout,
   Store
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { Children, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import heroChili from '../assets/hero-chili.webp';
 import heroField from '../assets/hero-field.webp';
@@ -36,18 +36,42 @@ import {
   SectionHeader,
   Select,
   Skeleton,
+  Spinner,
   Toggle
 } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
+import { reportStruggle } from '../hooks/useAssistantNudge';
+import { useIsPhone } from '../hooks/useIsPhone';
 import { api, assetUrl } from '../lib/api';
 import { CATEGORIES, categoryMeta, SORTS } from '../lib/constants';
 import { cx } from '../lib/cx';
 import { formatCFA, formatNumber } from '../lib/format';
 
 const FILTER_KEYS = ['q', 'category', 'location', 'minPrice', 'maxPrice', 'sort', 'inStock'];
+// Screens with a footer keep loading up to this many listings, then ask before loading more
+const LISTINGS_BEFORE_FOOTER = 80;
 const POPULAR_SEARCHES = ['Tomatoes', 'Mangoes', 'Fish', 'Honey', 'Millet'];
 
 // Home
+
+// Short banner for phones, so products show on the first screen (the header already has search)
+function PhoneHero({ listingCount }) {
+  return (
+    <section className="relative overflow-hidden rounded-3xl bg-leaf-900 text-white">
+      <LeafPattern className="text-white opacity-[0.035]" size={72} />
+      <img src={heroTomatoes} alt="" className="absolute inset-y-0 right-0 h-full w-[34%] rounded-l-[4rem] object-cover" />
+      <div className="relative w-[68%] py-5 pl-5 pr-2">
+        <h1 className="font-display text-[1.5rem] font-semibold leading-[1.12] tracking-tight text-white">
+          Buy fresh food <span className="font-medium italic text-leaf-300">from local producers</span>
+        </h1>
+        <p className="mt-2 text-[13px] leading-snug text-leaf-100/85">Pay in cash when your order arrives.</p>
+        <ButtonLink to="/?view=all" variant="white" size="sm" className="mt-3.5">
+          {listingCount > 0 ? `See all ${formatNumber(listingCount)} listings` : 'See all listings'}
+        </ButtonLink>
+      </div>
+    </section>
+  );
+}
 
 function HeroSearch() {
   const navigate = useNavigate();
@@ -59,14 +83,14 @@ function HeroSearch() {
         event.preventDefault();
         navigate(value.trim() ? `/?q=${encodeURIComponent(value.trim())}` : '/?view=all');
       }}
-      className="mt-8 flex max-w-lg items-center gap-2 rounded-full bg-white p-1.5 shadow-pop"
+      className="mt-4 flex max-w-lg items-center gap-2 rounded-full bg-white p-1.5 shadow-pop"
     >
       <Search className="ml-3 h-5 w-5 shrink-0 text-sage-500" aria-hidden />
       <input
         value={value}
         onChange={(event) => setValue(event.target.value)}
         placeholder="What are you looking for?"
-        className="h-11 min-w-0 flex-1 bg-transparent text-[15px] text-leaf-950 placeholder:text-sage-500 focus:outline-none"
+        className="h-10 min-w-0 flex-1 bg-transparent text-[15px] text-leaf-950 placeholder:text-sage-500 focus:outline-none"
         aria-label="Search the market"
       />
       <Button type="submit" className="px-6">
@@ -76,27 +100,28 @@ function HeroSearch() {
   );
 }
 
+// The laptop and tablet banner, short enough to leave the categories in view
 function Hero({ listingCount, sellerCount }) {
   return (
     <section className="relative overflow-hidden rounded-[2.5rem] bg-leaf-900 text-white">
       <LeafPattern className="text-white opacity-[0.035]" size={96} />
       <Sprig className="pointer-events-none absolute -bottom-16 -left-10 h-72 -rotate-[28deg] text-leaf-800" veins={false} />
-      <div className="relative grid grid-cols-1 items-center gap-12 px-6 py-12 sm:px-12 lg:grid-cols-[1.1fr_1fr] lg:py-16">
+      <div className="relative grid grid-cols-1 items-center gap-8 px-8 py-7 md:grid-cols-[1.15fr_1fr] lg:px-12">
         <div className="animate-fade-up">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-leaf-100 ring-1 ring-inset ring-white/15">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-leaf-100 ring-1 ring-inset ring-white/15">
             <Sprout className="h-3.5 w-3.5 text-leaf-300" aria-hidden />
             Local food from across Chad
           </span>
-          <h1 className="mt-6 font-display text-[2.6rem] font-semibold leading-[1.03] tracking-tight text-white sm:text-6xl">
+          <h1 className="mt-3 font-display text-3xl font-semibold leading-[1.08] tracking-tight text-white lg:text-[2.6rem]">
             Buy fresh food
             <br />
             <span className="font-medium italic text-leaf-300">directly from local producers.</span>
           </h1>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-leaf-100/85">
+          <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-leaf-100/85">
             Farmers, fishers and food producers across Chad list what they have for sale. You can compare prices from your phone, order without going to the market, and pay in cash when your order arrives.
           </p>
           <HeroSearch />
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-leaf-200/80">Popular:</span>
             {POPULAR_SEARCHES.map((term) => (
               <Link
@@ -108,7 +133,7 @@ function Hero({ listingCount, sellerCount }) {
               </Link>
             ))}
           </div>
-          <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm font-medium text-leaf-100">
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-leaf-100">
             {[
               [Banknote, 'Pay on delivery'],
               [MessageCircle, 'Chat with sellers'],
@@ -122,33 +147,26 @@ function Hero({ listingCount, sellerCount }) {
           </ul>
         </div>
 
-        <div className="relative mx-auto h-[380px] w-full max-w-[520px] sm:h-[460px]" aria-hidden>
-          <img src={heroTomatoes} alt="" className="absolute right-0 top-0 h-[66%] w-[64%] rounded-[2.5rem] object-cover shadow-pop" />
-          <img
-            src={heroMangoes}
-            alt=""
-            className="absolute bottom-0 left-0 h-[54%] w-[60%] rounded-[2.5rem] rounded-bl-[6rem] object-cover shadow-pop"
-          />
-          <img
-            src={heroChili}
-            alt=""
-            className="absolute bottom-[6%] right-[4%] h-28 w-28 rounded-full object-cover shadow-pop ring-[6px] ring-leaf-900 sm:h-36 sm:w-36"
-          />
-          <Sprig className="absolute left-[18%] top-[-6%] h-44 -rotate-12 text-leaf-600" />
+        <div className="relative mx-auto h-[320px] w-full max-w-[480px] lg:h-[350px]">
+          <Sprig className="pointer-events-none absolute -left-9 -top-3 h-32 -rotate-[24deg] text-leaf-700" />
+          <div className="relative grid h-full grid-cols-[1.2fr_1fr] grid-rows-2 gap-3" aria-hidden>
+            <img src={heroTomatoes} alt="" className="row-span-2 h-full min-h-0 w-full rounded-3xl rounded-tl-[5rem] object-cover shadow-pop" />
+            <img src={heroMangoes} alt="" className="h-full min-h-0 w-full rounded-3xl rounded-tr-[5rem] object-cover shadow-pop" />
+            <img src={heroChili} alt="" className="h-full min-h-0 w-full rounded-3xl rounded-br-[5rem] object-cover shadow-pop" />
+          </div>
           {listingCount > 0 && (
-            <div className="absolute left-0 top-[16%] w-52 animate-fade-up rounded-3xl bg-white p-4 text-leaf-950 shadow-pop">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-leaf-100 text-leaf-700">
-                  <Leaf className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xl font-bold leading-none">{formatNumber(listingCount)}</p>
-                  <p className="text-xs text-sage-600">listings</p>
-                </div>
-              </div>
+            <div className="absolute -bottom-3 left-4 flex animate-fade-up items-center gap-4 rounded-2xl bg-white py-3 pl-3 pr-5 text-leaf-950 shadow-pop">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-leaf-600 text-white">
+                <Leaf className="h-5 w-5" aria-hidden />
+              </span>
+              <p className="leading-tight">
+                <span className="block text-xl font-bold">{formatNumber(listingCount)}</span>
+                <span className="text-xs text-sage-600">listings</span>
+              </p>
               {sellerCount > 0 && (
-                <p className="mt-3 border-t border-sage-100 pt-2.5 text-xs text-sage-600">
-                  From <span className="font-semibold text-leaf-950">{sellerCount} local producers</span>
+                <p className="border-l border-sage-200 pl-4 leading-tight">
+                  <span className="block text-xl font-bold">{sellerCount}</span>
+                  <span className="text-xs text-sage-600">local producers</span>
                 </p>
               )}
             </div>
@@ -179,17 +197,17 @@ function CategoryRail() {
           </div>
         }
       />
-      <div ref={scroller} className="scrollbar-none -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:gap-5 sm:px-0">
+      <div ref={scroller} className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 py-1 sm:mx-0 sm:scroll-px-0 sm:px-0 md:gap-5 md:pb-2">
         {CATEGORIES.map((category) => (
           <Link
             key={category.value}
             to={`/?category=${category.value}`}
-            className="group flex w-[5.5rem] shrink-0 snap-start flex-col items-center gap-2.5 sm:w-28"
+            className="group flex w-[4.5rem] shrink-0 snap-start flex-col items-center gap-2 md:w-24"
           >
-            <span className="h-[5.5rem] w-[5.5rem] overflow-hidden rounded-full bg-sage-100 ring-2 ring-transparent ring-offset-2 ring-offset-sage-50 transition group-hover:ring-leaf-300 sm:h-28 sm:w-28">
+            <span className="h-16 w-16 overflow-hidden rounded-full bg-sage-100 ring-2 ring-transparent ring-offset-2 ring-offset-sage-50 transition group-hover:ring-leaf-300 md:h-20 md:w-20">
               <img src={category.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
             </span>
-            <span className="text-center text-[13px] font-semibold leading-tight text-leaf-950 sm:text-sm">{category.label}</span>
+            <span className="text-center text-xs font-semibold leading-tight text-leaf-950 md:text-sm">{category.label}</span>
           </Link>
         ))}
       </div>
@@ -207,12 +225,12 @@ function ProductGrid({ items, loading, count = 8, className }) {
   );
 }
 
-function SellerCard({ seller }) {
+function SellerCard({ seller, className }) {
   const previews = seller.previews || [];
   return (
     <Link
       to={`/sellers/${seller.id}`}
-      className="group overflow-hidden rounded-3xl border border-sage-200/80 bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift"
+      className={cx('group overflow-hidden rounded-3xl border border-sage-200/80 bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift', className)}
     >
       <div className="relative grid h-28 grid-cols-3 gap-0.5 overflow-hidden bg-leaf-100">
         {previews.length ? (
@@ -247,7 +265,7 @@ function SellerCard({ seller }) {
   );
 }
 
-function HowItWorks() {
+export function HowItWorks() {
   const steps = [
     [Search, 'Find fresh food', 'Browse by category, search, or ask the assistant. Every listing shows the price, stock and where it comes from.'],
     [MessageCircle, 'Order and chat', 'Place your order and agree the delivery details with the seller directly in chat.'],
@@ -256,16 +274,18 @@ function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-28">
       <SectionHeader eyebrow="How it works" title="Ordering takes three steps" />
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-2.5 md:grid-cols-3 md:gap-4">
         {steps.map(([Icon, title, text], index) => (
-          <div key={title} className="relative overflow-hidden rounded-3xl border border-sage-200/80 bg-white p-6 shadow-card">
-            <Sprig className="pointer-events-none absolute -right-6 -top-6 h-28 rotate-[35deg] text-leaf-50" veins={false} />
-            <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-leaf-600 text-white">
+          <div key={title} className="relative flex gap-4 overflow-hidden rounded-3xl border border-sage-200/80 bg-white p-4 shadow-card md:block md:p-6">
+            <Sprig className="pointer-events-none absolute -right-6 -top-6 hidden h-28 rotate-[35deg] text-leaf-50 md:block" veins={false} />
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-leaf-600 text-white md:h-12 md:w-12">
               <Icon className="h-5 w-5" aria-hidden />
             </span>
-            <p className="relative mt-5 text-xs font-bold uppercase tracking-widest text-leaf-600">Step {index + 1}</p>
-            <h3 className="relative mt-1 font-display text-xl font-semibold">{title}</h3>
-            <p className="relative mt-2 text-sm leading-relaxed text-sage-600">{text}</p>
+            <div className="relative">
+              <p className="hidden text-xs font-bold uppercase tracking-widest text-leaf-600 md:mt-5 md:block">Step {index + 1}</p>
+              <h3 className="font-display text-lg font-semibold md:mt-1 md:text-xl">{title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-sage-600 md:mt-2">{text}</p>
+            </div>
           </div>
         ))}
       </div>
@@ -273,14 +293,14 @@ function HowItWorks() {
   );
 }
 
-function SellerCta() {
+export function SellerCta() {
   return (
-    <section className="relative overflow-hidden rounded-[2.5rem] bg-leaf-100">
+    <section className="relative overflow-hidden rounded-3xl bg-leaf-100 md:rounded-[2.5rem]">
       <div className="grid items-stretch lg:grid-cols-2">
-        <div className="relative z-10 px-6 py-12 sm:px-12 lg:py-16">
+        <div className="relative z-10 px-5 py-7 md:px-12 md:py-12 lg:py-16">
           <p className="eyebrow">For farmers and producers</p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Sell to buyers all over Chad, not only in your town</h2>
-          <ul className="mt-6 space-y-3 text-sage-800">
+          <h2 className="font-display text-2xl font-semibold tracking-tight md:mt-3 md:text-4xl">Sell to buyers all over Chad, not only in your town</h2>
+          <ul className="mt-4 space-y-2 text-sm text-sage-800 md:mt-6 md:space-y-3 md:text-base">
             {[
               'List your products with photos, a price and how much you have',
               'Receive orders and chat with buyers in one place',
@@ -294,7 +314,7 @@ function SellerCta() {
               </li>
             ))}
           </ul>
-          <ButtonLink to="/register?role=seller" size="lg" className="mt-8">
+          <ButtonLink to="/register?role=seller" size="lg" className="mt-5 w-full md:mt-8 md:w-auto">
             <Store className="h-4 w-4" aria-hidden />
             Start selling
             <ArrowRight className="h-4 w-4" aria-hidden />
@@ -309,58 +329,256 @@ function SellerCta() {
   );
 }
 
-function HomeView() {
-  const { user } = useAuth();
-  const fresh = useQuery({
-    queryKey: ['products', { sort: 'newest', pageSize: 8 }],
-    queryFn: () => api('/api/products', { query: { sort: 'newest', pageSize: 8 } })
-  });
+// One line of cards that scrolls sideways, with arrow buttons on larger screens when there is more to see
+function Row({ eyebrow, title, to, children }) {
+  const scroller = useRef(null);
+  const [more, setMore] = useState({ left: false, right: false });
+  const count = Children.count(children);
+
+  useEffect(() => {
+    const element = scroller.current;
+    const measure = () =>
+      setMore({ left: element.scrollLeft > 4, right: element.scrollLeft + element.clientWidth < element.scrollWidth - 4 });
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    element.addEventListener('scroll', measure, { passive: true });
+    measure();
+    return () => {
+      observer.disconnect();
+      element.removeEventListener('scroll', measure);
+    };
+  }, [count]);
+
+  const scroll = (direction) => scroller.current.scrollBy({ left: direction * scroller.current.clientWidth * 0.8, behavior: 'smooth' });
+
+  return (
+    <section>
+      <SectionHeader
+        eyebrow={eyebrow}
+        title={title}
+        className="max-md:mb-3"
+        action={
+          <div className="flex shrink-0 items-center gap-3">
+            {to && (
+              <Link to={to} className="flex items-center gap-1 text-sm font-semibold text-leaf-700 hover:text-leaf-800">
+                See all <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            )}
+            {(more.left || more.right) && (
+              <div className="hidden gap-2 md:flex">
+                <IconButton variant="secondary" onClick={() => scroll(-1)} disabled={!more.left} aria-label={`Scroll ${title} left`}>
+                  <ChevronLeft className="h-5 w-5" />
+                </IconButton>
+                <IconButton variant="secondary" onClick={() => scroll(1)} disabled={!more.right} aria-label={`Scroll ${title} right`}>
+                  <ChevronRight className="h-5 w-5" />
+                </IconButton>
+              </div>
+            )}
+          </div>
+        }
+      />
+      <div
+        ref={scroller}
+        className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 py-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:gap-6 lg:mx-0 lg:scroll-px-0 lg:px-0"
+      >
+        {children}
+      </div>
+    </section>
+  );
+}
+
+const CARD_WIDTH = 'w-[44%] shrink-0 snap-start sm:w-[30%] lg:w-[calc((100%-4.5rem)/4)]';
+
+function ProductRow({ items, loading, ...heading }) {
+  return (
+    <Row {...heading}>
+      {loading
+        ? Array.from({ length: 4 }, (_, i) => (
+            <div key={i} className={CARD_WIDTH}>
+              <ProductCardSkeleton />
+            </div>
+          ))
+        : items.map((product) => <ProductCard key={product.id} product={product} className={CARD_WIDTH} />)}
+    </Row>
+  );
+}
+
+const rowQuery = (query) => ({
+  queryKey: ['products', 'row', query],
+  queryFn: () => api('/api/products', { query: { sort: 'newest', pageSize: 16, ...query } })
+});
+
+function JustListed() {
+  const newest = useQuery(rowQuery({}));
+  if (newest.isError) return <ErrorState error={newest.error} onRetry={newest.refetch} />;
+  return <ProductRow eyebrow="Just listed" title="New on the market" to="/?view=all" items={newest.data?.items || []} loading={newest.isPending} />;
+}
+
+export function TopSellers() {
   const sellers = useQuery({
     queryKey: ['sellers', 'top'],
-    queryFn: () => api('/api/users', { query: { sort: 'rating', limit: 4 } }).then((d) => d.items)
+    queryFn: () => api('/api/users', { query: { sort: 'rating', limit: 12 } }).then((d) => d.items)
   });
+  if (!sellers.isPending && !sellers.data?.length) return null;
+  const width = 'w-[72%] max-w-[300px] shrink-0 snap-start lg:w-[calc((100%-4.5rem)/4)] lg:max-w-none';
+  return (
+    <Row eyebrow="Rated by buyers" title="Top-rated producers">
+      {sellers.isPending
+        ? Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className={cx('h-60 rounded-3xl', width)} />)
+        : sellers.data.map((seller) => <SellerCard key={seller.id} seller={seller} className={width} />)}
+    </Row>
+  );
+}
+
+// Compact row of seller profiles that sits between products on phones
+function ProducerStrip() {
+  const sellers = useQuery({
+    queryKey: ['sellers', 'strip'],
+    queryFn: () => api('/api/users', { query: { sort: 'rating', limit: 12 } }).then((d) => d.items)
+  });
+  if (!sellers.data?.length) return null;
+  return (
+    <section aria-label="Producers">
+      <h2 className="mb-3 font-display text-lg font-semibold">Meet the producers</h2>
+      <div className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:scroll-px-6 sm:px-6">
+        {sellers.data.map((seller) => (
+          <Link
+            key={seller.id}
+            to={`/sellers/${seller.id}`}
+            className="flex w-28 shrink-0 snap-start flex-col items-center rounded-2xl border border-sage-200/80 bg-white px-2 py-3 text-center shadow-card"
+          >
+            <Avatar user={seller} />
+            <span className="mt-2 w-full truncate text-[13px] font-semibold text-leaf-950">{seller.name}</span>
+            {seller.location && <span className="w-full truncate text-xs text-sage-600">{seller.location}</span>}
+            <Rating value={seller.ratingAvg} count={seller.ratingCount} />
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const useInfiniteProducts = (query, pageSize = 12) =>
+  useInfiniteQuery({
+    queryKey: ['products', 'infinite', query, pageSize],
+    queryFn: ({ pageParam }) => api('/api/products', { query: { ...query, page: pageParam, pageSize } }),
+    initialPageParam: 1,
+    getNextPageParam: (last) => (last.page < last.totalPages ? last.page + 1 : undefined),
+    placeholderData: keepPreviousData
+  });
+
+// Fetches the next page shortly before the shopper reaches the end of the list
+function AutoLoad({ results, pauseAfter = Infinity }) {
+  const marker = useRef(null);
+  const { hasNextPage, isFetchingNextPage, isFetchNextPageError, isPlaceholderData, fetchNextPage } = results;
+  const loaded = results.data?.pages.reduce((count, page) => count + page.items.length, 0) || 0;
+  const paused = loaded >= pauseAfter;
+  const waiting = hasNextPage && !paused && !isFetchingNextPage && !isFetchNextPageError && !isPlaceholderData;
+
+  useEffect(() => {
+    if (!waiting) return undefined;
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && fetchNextPage(), { rootMargin: '800px' });
+    observer.observe(marker.current);
+    return () => observer.disconnect();
+  }, [waiting, fetchNextPage]);
+
+  return (
+    <div ref={marker} className="flex justify-center py-8">
+      {isFetchNextPageError ? (
+        <Button variant="secondary" onClick={() => fetchNextPage()}>
+          Could not load more. Try again
+        </Button>
+      ) : hasNextPage && paused ? (
+        <Button variant="secondary" size="lg" onClick={() => fetchNextPage()} loading={isFetchingNextPage}>
+          Show more
+        </Button>
+      ) : hasNextPage ? (
+        <Spinner />
+      ) : (
+        <p className="text-sm text-sage-500">You have seen every listing.</p>
+      )}
+    </div>
+  );
+}
+
+// A new order on each visit that stays the same while the shopper scrolls
+const MIX_SEED = Math.floor(Math.random() * 2 ** 31);
+const MIX_PAGE_SIZE = 48;
+
+// Shuffles one page of products, then avoids repeating a category among close neighbours
+function mixProducts(products) {
+  const rank = (product) => Math.imul(product.id ^ MIX_SEED, 2654435761) >>> 0;
+  const waiting = [...products].sort((a, b) => rank(a) - rank(b));
+  const mixed = [];
+  while (waiting.length) {
+    const recent = new Set(mixed.slice(-3).map((product) => product.category));
+    const next = waiting.findIndex((product) => !recent.has(product.category));
+    mixed.push(...waiting.splice(Math.max(next, 0), 1));
+  }
+  return mixed;
+}
+
+// Every product together, four to a line on a laptop and two on a phone
+function AllProducts({ pauseAfter }) {
+  const results = useInfiniteProducts({ sort: 'newest' }, MIX_PAGE_SIZE);
+  const items = results.data?.pages.flatMap((page) => mixProducts(page.items)) || [];
+  return (
+    <section>
+      <SectionHeader eyebrow="Explore" title="All products" className="max-md:mb-3" />
+      {results.isError && !items.length ? (
+        <ErrorState error={results.error} onRetry={results.refetch} />
+      ) : (
+        <>
+          <ProductGrid items={items} loading={results.isPending} />
+          {!results.isPending && <AutoLoad results={results} pauseAfter={pauseAfter} />}
+        </>
+      )}
+    </section>
+  );
+}
+
+// The count shown on the banners comes from the same request as the newest row
+const useListingCount = () => useQuery(rowQuery({})).data?.total;
+
+// Phones get products and sellers only; everything else lives on the About page
+function PhoneHome() {
+  const listingCount = useListingCount();
+
+  return (
+    <div className="container-page space-y-6 py-3 [&_.eyebrow]:hidden">
+      <PhoneHero listingCount={listingCount} />
+      <CategoryRail />
+      <JustListed />
+      <ProducerStrip />
+      <AllProducts />
+    </div>
+  );
+}
+
+function DesktopHome() {
+  const { user } = useAuth();
+  const listingCount = useListingCount();
   const allSellers = useQuery({
     queryKey: ['sellers', 'count'],
     queryFn: () => api('/api/users', { query: { limit: 24 } }).then((d) => d.items.length)
   });
 
   return (
-    <div className="container-page space-y-16 py-6 sm:space-y-20 sm:py-8">
-      <Hero listingCount={fresh.data?.total} sellerCount={allSellers.data} />
+    <div className="container-page space-y-10 py-4">
+      <Hero listingCount={listingCount} sellerCount={allSellers.data} />
       <CategoryRail />
-
-      <section>
-        <SectionHeader
-          eyebrow="Just listed"
-          title="New on the market"
-          action={
-            <Link to="/?view=all" className="flex items-center gap-1 text-sm font-semibold text-leaf-700 hover:text-leaf-800">
-              See all <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-          }
-        />
-        {fresh.isError ? (
-          <ErrorState error={fresh.error} onRetry={fresh.refetch} />
-        ) : (
-          <ProductGrid items={fresh.data?.items || []} loading={fresh.isPending} />
-        )}
-      </section>
-
-      {(sellers.isPending || sellers.data?.length > 0) && (
-        <section>
-          <SectionHeader eyebrow="Rated by buyers" title="Top-rated producers" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {sellers.isPending
-              ? Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-60 rounded-3xl" />)
-              : sellers.data.map((seller) => <SellerCard key={seller.id} seller={seller} />)}
-          </div>
-        </section>
-      )}
+      <JustListed />
+      <TopSellers />
+      <AllProducts pauseAfter={LISTINGS_BEFORE_FOOTER} />
 
       <HowItWorks />
       {user?.role !== 'seller' && user?.role !== 'admin' && <SellerCta />}
     </div>
   );
+}
+
+function HomeView() {
+  return useIsPhone() ? <PhoneHome /> : <DesktopHome />;
 }
 
 // Results
@@ -441,13 +659,8 @@ function ResultsView({ filters, update, clearAll }) {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const query = Object.fromEntries(Object.entries(filters).filter(([, v]) => v));
 
-  const results = useInfiniteQuery({
-    queryKey: ['products', 'infinite', query],
-    queryFn: ({ pageParam }) => api('/api/products', { query: { ...query, page: pageParam, pageSize: 12 } }),
-    initialPageParam: 1,
-    getNextPageParam: (last) => (last.page < last.totalPages ? last.page + 1 : undefined),
-    placeholderData: keepPreviousData
-  });
+  const isPhone = useIsPhone();
+  const results = useInfiniteProducts(query);
 
   const items = results.data?.pages.flatMap((page) => page.items) || [];
   const total = results.data?.pages[0]?.total ?? 0;
@@ -467,6 +680,12 @@ function ResultsView({ filters, update, clearAll }) {
     filters.location && { key: 'location', label: filters.location },
     filters.inStock === 'true' && { key: 'inStock', label: 'In stock' }
   ].filter(Boolean);
+
+  // Offer the assistant's help when a search comes back empty
+  const nothingFound = results.isSuccess && !results.isPlaceholderData && total === 0;
+  useEffect(() => {
+    if (nothingFound) reportStruggle();
+  }, [nothingFound]);
 
   const removeChip = (key) => update(key === 'price' ? { minPrice: null, maxPrice: null } : { [key]: null });
 
@@ -543,16 +762,7 @@ function ResultsView({ filters, update, clearAll }) {
                   loading={results.isPending}
                   className={cx('lg:grid-cols-3 xl:grid-cols-3', results.isPlaceholderData && 'opacity-60 transition-opacity')}
                 />
-                {results.hasNextPage && (
-                  <div className="mt-12 flex flex-col items-center gap-2">
-                    <Button variant="secondary" size="lg" onClick={() => results.fetchNextPage()} loading={results.isFetchingNextPage}>
-                      Show more
-                    </Button>
-                    <p className="text-xs text-sage-500">
-                      Showing {items.length} of {total}
-                    </p>
-                  </div>
-                )}
+                {!results.isPending && <AutoLoad results={results} pauseAfter={isPhone ? undefined : LISTINGS_BEFORE_FOOTER} />}
               </>
             )}
           </div>
