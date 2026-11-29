@@ -240,7 +240,7 @@ export default function Assistant({ raised, hideOnPhone }) {
         </div>
       </header>
 
-      <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-5" aria-live="polite">
+      <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-5" aria-live="polite">
         <Bubble from="assistant">
           Hello! I can search the market for you, compare prices, or answer questions about produce and farming. What are you looking for?
         </Bubble>
@@ -318,32 +318,34 @@ export default function Assistant({ raised, hideOnPhone }) {
           event.preventDefault();
           send(input);
         }}
-        className="flex items-end gap-2 border-t border-sage-200 bg-white p-3 pb-safe"
+        className="border-t border-sage-200 bg-white px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3"
       >
-        <textarea
-          ref={inputRef}
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' && !event.shiftKey) {
-              event.preventDefault();
-              send(input);
-            }
-          }}
-          rows={1}
-          maxLength={2000}
-          placeholder="Ask about products or farming…"
-          className="max-h-28 min-h-11 flex-1 resize-none rounded-3xl border border-sage-200 bg-sage-50 px-4 py-2.5 text-[15px] placeholder:text-sage-400 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-500/15"
-          aria-label="Message the assistant"
-        />
-        <button
-          type="submit"
-          disabled={!input.trim() || chat.isPending}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-leaf-600 text-white transition hover:bg-leaf-700 disabled:bg-sage-200 disabled:text-sage-400"
-          aria-label="Send"
-        >
-          <SendHorizontal className="h-4 w-4" />
-        </button>
+        <div className="flex items-end gap-2 rounded-[1.75rem] border border-sage-300 bg-sage-50 p-1.5 transition focus-within:border-leaf-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-leaf-500/15">
+          <textarea
+            ref={inputRef}
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                send(input);
+              }
+            }}
+            rows={1}
+            maxLength={2000}
+            placeholder="Ask about products or farming…"
+            className="block h-10 max-h-28 min-w-0 flex-1 resize-none bg-transparent py-2 pl-3 text-base leading-6 text-leaf-950 placeholder:text-sage-500 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 sm:text-[15px]"
+            aria-label="Message the assistant"
+          />
+          <button
+            type="submit"
+            disabled={!input.trim() || chat.isPending}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-leaf-600 text-white transition hover:bg-leaf-700 disabled:bg-sage-200 disabled:text-sage-400"
+            aria-label="Send"
+          >
+            <SendHorizontal className="h-4 w-4" />
+          </button>
+        </div>
       </form>
     </section>
   );
