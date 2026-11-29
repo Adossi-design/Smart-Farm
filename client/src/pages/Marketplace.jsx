@@ -103,7 +103,7 @@ function HeroSearch() {
 // The laptop and tablet banner, short enough to leave the categories in view
 function Hero({ listingCount, sellerCount }) {
   return (
-    <section className="relative overflow-hidden rounded-[2.5rem] bg-leaf-900 text-white">
+    <section className="relative -mx-4 -mt-4 overflow-hidden bg-leaf-900 text-white">
       <LeafPattern className="text-white opacity-[0.035]" size={96} />
       <Sprig className="pointer-events-none absolute -bottom-16 -left-10 h-72 -rotate-[28deg] text-leaf-800" veins={false} />
       <div className="relative grid grid-cols-1 items-center gap-8 px-8 py-7 md:grid-cols-[1.15fr_1fr] lg:px-12">
@@ -112,12 +112,12 @@ function Hero({ listingCount, sellerCount }) {
             <Sprout className="h-3.5 w-3.5 text-leaf-300" aria-hidden />
             Local food from across Chad
           </span>
-          <h1 className="mt-3 font-display text-3xl font-semibold leading-[1.08] tracking-tight text-white lg:text-[2.6rem]">
+          <h1 className="mt-3 font-display text-3xl font-semibold leading-[1.08] tracking-tight text-white lg:text-[2.6rem] 2xl:text-6xl">
             Buy fresh food
             <br />
             <span className="font-medium italic text-leaf-300">directly from local producers.</span>
           </h1>
-          <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-leaf-100/85">
+          <p className="mt-3 max-w-lg text-[15px] leading-relaxed 2xl:max-w-2xl 2xl:text-lg text-leaf-100/85">
             Farmers, fishers and food producers across Chad list what they have for sale. You can compare prices from your phone, order without going to the market, and pay in cash when your order arrives.
           </p>
           <HeroSearch />
@@ -147,7 +147,7 @@ function Hero({ listingCount, sellerCount }) {
           </ul>
         </div>
 
-        <div className="relative mx-auto h-[320px] w-full max-w-[480px] lg:h-[350px]">
+        <div className="relative ml-auto h-[320px] w-full max-w-[600px] lg:h-[350px] 2xl:max-w-none">
           <Sprig className="pointer-events-none absolute -left-9 -top-3 h-32 -rotate-[24deg] text-leaf-700" />
           <div className="relative grid h-full grid-cols-[1.2fr_1fr] grid-rows-2 gap-3" aria-hidden>
             <img src={heroTomatoes} alt="" className="row-span-2 h-full min-h-0 w-full rounded-3xl rounded-tl-[5rem] object-cover shadow-pop" />
@@ -197,7 +197,7 @@ function CategoryRail() {
           </div>
         }
       />
-      <div ref={scroller} className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 py-1 sm:mx-0 sm:scroll-px-0 sm:px-0 md:gap-5 md:pb-2">
+      <div ref={scroller} className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 py-1 sm:mx-0 sm:scroll-px-0 sm:px-0 md:justify-between md:gap-5 md:pb-2">
         {CATEGORIES.map((category) => (
           <Link
             key={category.value}
@@ -379,7 +379,7 @@ function Row({ eyebrow, title, to, children }) {
       />
       <div
         ref={scroller}
-        className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 py-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:gap-6 lg:mx-0 lg:scroll-px-0 lg:px-0"
+        className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 py-1 md:gap-6 lg:mx-0 lg:scroll-px-0 lg:px-0"
       >
         {children}
       </div>
@@ -440,7 +440,7 @@ function ProducerStrip() {
   return (
     <section aria-label="Producers">
       <h2 className="mb-3 font-display text-lg font-semibold">Meet the producers</h2>
-      <div className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:scroll-px-6 sm:px-6">
+      <div className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1">
         {sellers.data.map((seller) => (
           <Link
             key={seller.id}

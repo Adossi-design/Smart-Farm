@@ -86,7 +86,7 @@ export default function OrderDetail() {
   const phone = isSeller ? order.contactPhone : order.seller?.phone;
 
   return (
-    <div className="container-page max-w-6xl py-8 sm:py-10">
+    <div className="container-page py-8 sm:py-10">
       <Link to={isSeller ? '/seller' : '/orders'} className="inline-flex items-center gap-1.5 text-sm font-semibold text-sage-600 hover:text-leaf-800">
         <ArrowLeft className="h-4 w-4" aria-hidden /> {isSeller ? 'Seller dashboard' : 'My orders'}
       </Link>

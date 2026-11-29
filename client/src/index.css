@@ -27,7 +27,7 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply w-full px-4;
   }
   .field-input {
     @apply block w-full rounded-xl border border-sage-300 bg-white px-3.5 py-2.5 text-[15px] text-leaf-950 shadow-sm shadow-leaf-950/[0.02]

@@ -63,7 +63,7 @@ export default function OrdersPage() {
   };
 
   return (
-    <div className="container-page max-w-4xl py-8 sm:py-10">
+    <div className="container-page py-8 sm:py-10">
       <PageHeader eyebrow="Purchases" title="My orders" subtitle="Follow each order as the seller confirms and delivers it, and rate the seller once it arrives." />
       <Tabs tabs={STATUS_TABS} value={status} onChange={(value) => update({ status: value, page: null })} className="mb-6" />
       <OrderList perspective="buyer" status={status || undefined} page={page} onPageChange={(next) => update({ page: next })} />
