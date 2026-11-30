@@ -10,7 +10,7 @@ import {
   Package,
   Search,
   Shield,
-  ShoppingBag,
+  ShoppingCart,
   Store,
   UserRound
 } from 'lucide-react';
@@ -231,7 +231,7 @@ function Header({ showMobileSearch }) {
               className="relative hidden h-10 items-center gap-2 rounded-full bg-leaf-900 pl-3.5 pr-4 text-sm font-semibold text-white transition-colors hover:bg-leaf-800 md:flex"
               aria-label={cart.count ? `Cart (${cart.count} items)` : 'Cart'}
             >
-              <ShoppingBag className="h-4 w-4" aria-hidden />
+              <ShoppingCart className="h-4 w-4" aria-hidden />
               {cart.count > 0 ? cart.count : 'Cart'}
             </button>
           )}
@@ -283,7 +283,7 @@ function MobileTabBar() {
     user?.role === 'seller' && { to: '/seller', label: 'Dashboard', icon: LayoutDashboard },
     user?.role === 'buyer' && { to: '/orders', label: 'Orders', icon: Package },
     user?.role === 'admin' && { to: '/admin', label: 'Admin', icon: Shield },
-    user?.role !== 'admin' && { cart: true, label: 'Cart', icon: ShoppingBag, count: cart.count },
+    user?.role !== 'admin' && { cart: true, label: 'Cart', icon: ShoppingCart, count: cart.count },
     user && { to: '/messages', label: 'Messages', icon: MessageCircle, count: unread },
     user ? { to: '/account', label: 'Account', icon: UserRound } : { to: '/login', label: 'Sign in', icon: LogIn }
   ].filter(Boolean);

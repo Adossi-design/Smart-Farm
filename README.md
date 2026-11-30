@@ -116,7 +116,7 @@ During development, the web app forwards `/api` requests to the API, so the clie
 
 ### Demo data
 
-`npm run seed` creates five sellers with 23 listings (with photos), three buyers, a month of delivered orders and reviews, a few open orders and two conversations. The demo sellers are based in towns in Chad, and prices are in CFA francs. Locally, every demo account uses the password `demo-password`. Running the seed again is safe, because it never touches accounts that people created themselves.
+`npm run seed` creates five sellers with 146 listings (with photos), three buyers, a month of delivered orders and reviews, a few open orders and two conversations. The demo sellers are based in towns in Chad, and prices are in CFA francs. Locally, every demo account uses the password `demo-password`. Running the seed again is safe, because it never touches accounts that people created themselves.
 
 | Email | Role |
 | --- | --- |

@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it } from 'node:test';
+import { config } from '../src/config.js';
 import { Order, Product, Review, User } from '../src/models/index.js';
 import { seedDemoData } from '../src/seed/demo.js';
 import { api, makeUser } from './helpers.js';
@@ -9,7 +12,9 @@ describe('demo data', () => {
     const outsider = await makeUser({ name: 'Real Customer' });
 
     const first = await seedDemoData({ password: 'a-long-demo-password' });
-    assert.equal(first.listings, 23);
+    assert.equal(first.listings, 146);
+    const photos = (await Product.findAll()).map((product) => product.imageUrl.replace('/seed-images/', ''));
+    assert.deepEqual(photos.filter((file) => !fs.existsSync(path.join(config.seedImageDir, file))), []);
     assert.equal(first.addedHistory, true);
     const orders = await Order.count();
     const reviews = await Review.count();

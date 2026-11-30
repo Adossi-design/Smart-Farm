@@ -3,6 +3,7 @@
 import bcrypt from 'bcryptjs';
 import { col, fn } from 'sequelize';
 import { Conversation, Message, Order, OrderItem, Product, Review, User } from '../models/index.js';
+import { moreListings } from './catalog.js';
 
 const accounts = {
   admin: { name: 'Market Admin', email: 'admin@demo.test', role: 'admin', location: "N'Djamena" },
@@ -54,7 +55,8 @@ const accounts = {
 export const DEMO_EMAILS = Object.values(accounts).map((account) => account.email);
 
 // [seller, name, category, price (CFA), unit, stock, image, description]
-const listings = [
+// The order of the first entries matters: past orders and chats below refer to them by position.
+const coreListings = [
   ['amina', 'Vine tomatoes', 'vegetables', 600, 'kg', 120, 'tomatoes', 'Firm, deep-red tomatoes picked on the vine this morning. Perfect for sauces and salads.'],
   ['amina', 'Red onions', 'vegetables', 450, 'kg', 200, 'red-onions', 'Dry-cured red onions with a mild, sweet bite. They keep for weeks in a cool, dry place.'],
   ['amina', 'Fresh okra', 'vegetables', 700, 'kg', 40, 'okra', 'Tender young okra pods, ideal for gombo sauce. Harvested every two days.'],
@@ -79,6 +81,8 @@ const listings = [
   ['achta', 'Baobab fruit', 'fruits', 500, 'piece', 90, 'baobab', 'Whole baobab pods. The pulp makes a tangy, vitamin-rich drink.'],
   ['achta', 'Wild honey', 'processed', 4000, 'litre', 12, 'honey', 'Raw wild honey from the acacia bush, filtered but never heated.']
 ];
+
+const listings = [...coreListings, ...moreListings];
 
 // Past delivered orders per seller: [buyer, days ago, [[listing index, quantity]...], rating, comment]
 const history = {
