@@ -1,4 +1,4 @@
-import { Plus, Star } from 'lucide-react';
+import { ShoppingCart, Star } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -46,7 +46,7 @@ function QuickAdd({ product }) {
           {inCart}
         </span>
       ) : (
-        <Plus className="h-5 w-5" strokeWidth={2.5} />
+        <ShoppingCart className="h-5 w-5" strokeWidth={2.25} />
       )}
     </button>
   );

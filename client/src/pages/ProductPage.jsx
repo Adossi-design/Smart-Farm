@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Banknote, CalendarDays, ChevronRight, MapPin, MessageCircle, Pencil, ShoppingBag, Truck } from 'lucide-react';
+import { Banknote, CalendarDays, ChevronRight, MapPin, MessageCircle, Pencil, ShoppingCart, Truck } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Sprig } from '../components/Botanical';
@@ -72,16 +72,15 @@ function SellerPanel({ product }) {
   const seller = { ...product.seller, ...(profile.data || {}) };
 
   return (
-    <Card className="relative overflow-hidden p-6 sm:p-8">
-      <Sprig className="pointer-events-none absolute -right-4 -top-10 h-44 rotate-[30deg] text-leaf-50" veins={false} />
-      <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
-        <Avatar user={seller} size="xl" />
-        <div className="min-w-0 flex-1">
-          <p className="eyebrow">Sold by</p>
-          <Link to={`/sellers/${seller.id}`} className="mt-1 block font-display text-2xl font-semibold text-leaf-950 hover:text-leaf-700">
+    <Card className="p-5 sm:p-6">
+      <p className="eyebrow">Talk to the seller</p>
+      <div className="mt-3 flex items-center gap-4">
+        <Avatar user={seller} size="lg" />
+        <div className="min-w-0">
+          <Link to={`/sellers/${seller.id}`} className="block truncate font-display text-xl font-semibold text-leaf-950 hover:text-leaf-700">
             {seller.name}
           </Link>
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-sage-600">
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-sage-600">
             <Rating value={seller.ratingAvg} count={seller.ratingCount} />
             {seller.location && (
               <span className="flex items-center gap-1">
@@ -89,26 +88,30 @@ function SellerPanel({ product }) {
                 {seller.location}
               </span>
             )}
-            {seller.createdAt && (
-              <span className="flex items-center gap-1">
-                <CalendarDays className="h-3.5 w-3.5" aria-hidden />
-                Selling since {formatDate(seller.createdAt)}
-              </span>
-            )}
-            {seller.deliveredOrders > 0 && <span>{formatNumber(seller.deliveredOrders)} orders delivered</span>}
           </div>
-          {seller.bio && <p className="mt-3 max-w-2xl text-sage-700">{seller.bio}</p>}
         </div>
-        <div className="flex gap-2 sm:flex-col">
-          <ButtonLink to={`/sellers/${seller.id}`} variant="secondary">
-            Visit shop
-          </ButtonLink>
-          {user?.id !== seller.id && (
-            <Button variant="soft" onClick={() => start(seller.id, product)} loading={isPending}>
-              <MessageCircle className="h-4 w-4" aria-hidden /> Message
-            </Button>
+      </div>
+      {seller.bio && <p className="mt-3 text-sm leading-relaxed text-sage-700">{seller.bio}</p>}
+      {(seller.createdAt || seller.deliveredOrders > 0) && (
+        <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-sage-600">
+          {seller.createdAt && (
+            <span className="flex items-center gap-1">
+              <CalendarDays className="h-3.5 w-3.5" aria-hidden />
+              Selling since {formatDate(seller.createdAt)}
+            </span>
           )}
-        </div>
+          {seller.deliveredOrders > 0 && <span>{formatNumber(seller.deliveredOrders)} orders delivered</span>}
+        </p>
+      )}
+      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        {user?.id !== seller.id && (
+          <Button size="lg" variant="dark" onClick={() => start(seller.id, product)} loading={isPending}>
+            <MessageCircle className="h-5 w-5" aria-hidden /> Chat with the seller
+          </Button>
+        )}
+        <ButtonLink to={`/sellers/${seller.id}`} variant="secondary" size="lg">
+          Visit shop
+        </ButtonLink>
       </div>
     </Card>
   );
@@ -118,8 +121,8 @@ function ProductSkeleton() {
   return (
     <div className="container-page py-8">
       <Skeleton className="h-4 w-48" />
-      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_1fr]">
-        <Skeleton className="aspect-square rounded-[2.5rem]" />
+      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr]">
+        <Skeleton className="aspect-[4/3] w-full max-w-xl rounded-[2.5rem]" />
         <div className="space-y-4">
           <Skeleton className="h-5 w-24" />
           <Skeleton className="h-12 w-3/4" />
@@ -216,14 +219,15 @@ export default function ProductPage() {
         </Alert>
       )}
 
-      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-        <div className="relative">
+      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[auto_1fr] lg:gap-14">
+        {/* As wide as the screen height allows, so the whole photo is visible without scrolling */}
+        <div className="relative mx-auto w-full max-w-xl lg:w-[min(38rem,46vw,calc((100dvh-15rem)*4/3))] lg:max-w-none lg:sticky lg:top-28 lg:self-start">
           <div className="absolute -inset-3 rotate-[-2deg] rounded-[3rem] bg-leaf-100 sm:-inset-4" aria-hidden />
           <Sprig className="absolute -right-6 -top-8 z-10 h-36 rotate-[28deg] text-leaf-500 drop-shadow-sm" />
-          <ProductImage product={product} className="relative aspect-square w-full rounded-[2.5rem] shadow-lift" iconClassName="h-24 w-24" />
+          <ProductImage product={product} className="relative aspect-[4/3] w-full rounded-[2.5rem] bg-sage-100 !object-contain shadow-lift" iconClassName="h-24 w-24" />
         </div>
 
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="min-w-0">
           <Link
             to={`/?category=${product.category}`}
             className="inline-flex items-center gap-2 rounded-full bg-leaf-50 px-3 py-1 text-sm font-semibold text-leaf-700 ring-1 ring-inset ring-leaf-600/15 hover:bg-leaf-100"
@@ -268,15 +272,10 @@ export default function ProductPage() {
                     Total <span className="text-base font-bold text-leaf-950">{formatCFA(product.price * chosen)}</span>
                   </p>
                 </div>
-                <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                  <Button size="lg" onClick={addToCart} disabled={maxAddable === 0}>
-                    <ShoppingBag className="h-5 w-5" aria-hidden />
-                    {maxAddable === 0 ? 'All stock in your cart' : 'Add to cart'}
-                  </Button>
-                  <Button size="lg" variant="secondary" onClick={() => startConversation(product.sellerId, product)} loading={opening}>
-                    <MessageCircle className="h-5 w-5" aria-hidden /> Ask the seller
-                  </Button>
-                </div>
+                <Button size="lg" block className="mt-4" onClick={addToCart} disabled={maxAddable === 0}>
+                  <ShoppingCart className="h-5 w-5" aria-hidden />
+                  {maxAddable === 0 ? 'All stock in your cart' : 'Add to cart'}
+                </Button>
                 {inCart > 0 && (
                   <p className="mt-3 text-sm text-sage-600">
                     {inCart} {product.unit} already in your{' '}
@@ -296,11 +295,36 @@ export default function ProductPage() {
             )}
           </Card>
 
+          <div className="mt-6">
+            <SellerPanel product={product} />
+          </div>
+
+          <section className="mt-8">
+            <h2 className="font-display text-2xl font-semibold">About this product</h2>
+            <p className="mt-3 whitespace-pre-line text-[17px] leading-relaxed text-sage-800">
+              {product.description || 'The seller has not added a description yet. Ask them in chat for details.'}
+            </p>
+            <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-sage-200 bg-sage-200 text-sm">
+              {[
+                ['Category', category.label],
+                ['Sold per', product.unit],
+                ['Available', product.stock > 0 ? `${formatNumber(product.stock)} ${product.unit}` : 'Sold out'],
+                ['Location', product.location || 'Not specified'],
+                ['Listed', timeAgo(product.createdAt)],
+                ['Payment', 'Cash on delivery']
+              ].map(([label, value]) => (
+                <div key={label} className="bg-white p-4">
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-sage-500">{label}</dt>
+                  <dd className="mt-1 font-semibold text-leaf-950 first-letter:uppercase">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
           <ul className="mt-6 space-y-3 text-sm">
             {[
               [Banknote, 'Pay in cash on delivery', 'Nothing is charged online.'],
-              [Truck, 'Delivery arranged with the seller', product.location ? `Available in ${product.location}. Agree on the details in chat.` : 'Agree on the details in chat.'],
-              [MessageCircle, 'Questions before you buy?', 'Ask the seller in chat before you order.']
+              [Truck, 'Delivery arranged with the seller', product.location ? `Available in ${product.location}. Agree on the details in chat.` : 'Agree on the details in chat.']
             ].map(([Icon, title, text]) => (
               <li key={title} className="flex gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-leaf-50 text-leaf-700">
@@ -319,34 +343,6 @@ export default function ProductPage() {
             </div>
           )}
         </div>
-      </div>
-
-      <section className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-        <div>
-          <h2 className="font-display text-2xl font-semibold">About this product</h2>
-          <p className="mt-4 whitespace-pre-line text-[17px] leading-relaxed text-sage-800">
-            {product.description || 'The seller has not added a description yet. Ask them in chat for details.'}
-          </p>
-        </div>
-        <dl className="grid grid-cols-2 gap-px self-start overflow-hidden rounded-3xl border border-sage-200 bg-sage-200 text-sm">
-          {[
-            ['Category', category.label],
-            ['Sold per', product.unit],
-            ['Available', product.stock > 0 ? `${formatNumber(product.stock)} ${product.unit}` : 'Sold out'],
-            ['Location', product.location || 'Not specified'],
-            ['Listed', timeAgo(product.createdAt)],
-            ['Payment', 'Cash on delivery']
-          ].map(([label, value]) => (
-            <div key={label} className="bg-white p-4">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-sage-500">{label}</dt>
-              <dd className="mt-1 font-semibold text-leaf-950 first-letter:uppercase">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <div className="mt-16">
-        <SellerPanel product={product} />
       </div>
 
       <ProductRow
@@ -368,7 +364,7 @@ export default function ProductPage() {
             <p className="truncate text-xs text-sage-500">{product.seller.name}</p>
           </div>
           <Button size="lg" onClick={addToCart} disabled={maxAddable === 0}>
-            <ShoppingBag className="h-5 w-5" aria-hidden /> Add
+            <ShoppingCart className="h-5 w-5" aria-hidden /> Add
           </Button>
         </div>
       )}
