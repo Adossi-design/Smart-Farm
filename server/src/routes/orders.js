@@ -24,7 +24,7 @@ const placeOrderSchema = z.object({
     .min(1, 'Your cart is empty')
     .max(50),
   deliveryAddress: z.string().trim().min(5, 'Enter a delivery address').max(300),
-  contactPhone: z.string().trim().min(6, 'Enter a phone number the seller can reach').max(30),
+  contactPhone: z.string().trim().min(6, 'Enter a telephone number at which the seller can reach you').max(30),
   note: z
     .string()
     .trim()

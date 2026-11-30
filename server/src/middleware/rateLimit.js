@@ -12,5 +12,5 @@ const limiter = (windowMinutes, limit, message) =>
   });
 
 export const authLimiter = limiter(15, 20, 'Too many sign-in attempts. Please wait a few minutes and try again.');
-export const assistantLimiter = limiter(1, 12, 'The assistant is busy. Please wait a moment before asking again.');
-export const writeLimiter = limiter(1, 60, 'You are doing that too often. Please slow down.');
+export const assistantLimiter = limiter(1, 12, 'The assistant is busy. Please wait a moment before asking another question.');
+export const writeLimiter = limiter(1, 60, 'Too many requests. Please wait a moment and try again.');

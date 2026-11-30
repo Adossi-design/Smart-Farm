@@ -236,7 +236,7 @@ export function EmptyState({ icon: Icon, title, children, action, className, com
 export function ErrorState({ error, onRetry }) {
   return (
     <EmptyState
-      title="Something went wrong"
+      title="An error occurred"
       action={
         onRetry && (
           <Button variant="secondary" onClick={onRetry}>
@@ -245,7 +245,7 @@ export function ErrorState({ error, onRetry }) {
         )
       }
     >
-      {error?.message || 'Please try again in a moment.'}
+      {error?.message || 'Please try again shortly.'}
     </EmptyState>
   );
 }

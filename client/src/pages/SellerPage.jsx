@@ -44,7 +44,7 @@ function Listings({ sellerId }) {
   if (!listings.data.items.length) {
     return (
       <EmptyState icon={PackageOpen} title="No listings right now">
-        This producer has nothing for sale at the moment. Check back soon.
+        This producer has no products for sale at present. Please check again later.
       </EmptyState>
     );
   }

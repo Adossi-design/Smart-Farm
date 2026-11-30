@@ -11,10 +11,10 @@ export default function AboutPage() {
       <header className="max-w-2xl">
         <h1 className="font-display text-3xl font-semibold tracking-tight md:text-4xl">About Toumaï Market</h1>
         <p className="mt-3 leading-relaxed text-sage-700">
-          Toumaï Market is a marketplace for Chad, where farmers, fishers and other food producers sell directly to the people who buy their food. Sellers list what they have, buyers order and talk with them in a live chat, and payment happens in cash when the order is delivered.
+          Toumaï Market is a marketplace for Chad, where farmers, fishers and other food producers sell directly to the people who buy their food. Sellers list their products, buyers place orders and speak with them through a live chat, and payment is made in cash when the order is delivered.
         </p>
         <p className="mt-3 leading-relaxed text-sage-700">
-          The idea is that a seller in any city can show their products to people across the country, and that buyers can compare prices from their phone before they order. It is a working prototype.
+          Our aim is to allow a seller in any town to present products to customers across the country, and to allow buyers to compare prices on their phones before ordering. Toumaï Market is currently a working prototype.
         </p>
       </header>
 

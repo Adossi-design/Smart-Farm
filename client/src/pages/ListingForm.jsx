@@ -17,10 +17,10 @@ const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 function validate(form) {
   const errors = {};
-  if (form.name.trim().length < 2) errors.name = 'Give your listing a name';
-  if (!form.category) errors.category = 'Choose a category';
-  if (!/^\d+$/.test(String(form.price)) || Number(form.price) < 1) errors.price = 'Enter a whole number of CFA, at least 1';
-  if (!/^\d+$/.test(String(form.stock))) errors.stock = 'Enter how much you have (0 or more)';
+  if (form.name.trim().length < 2) errors.name = 'Please enter a name for your listing';
+  if (!form.category) errors.category = 'Please select a category';
+  if (!/^\d+$/.test(String(form.price)) || Number(form.price) < 1) errors.price = 'Please enter a whole number of CFA, at least 1';
+  if (!/^\d+$/.test(String(form.stock))) errors.stock = 'Please enter the quantity available (0 or more)';
   return errors;
 }
 
@@ -93,7 +93,7 @@ export default function ListingForm() {
       queryClient.invalidateQueries({ queryKey: ['seller-stats'] });
       queryClient.invalidateQueries({ queryKey: ['products'] });
       queryClient.setQueryData(['product', data.product.id], (current) => (current ? { ...current, ...data.product } : current));
-      toast.success(isEdit ? 'Listing updated' : 'Your listing is live!', { label: 'View', onClick: () => navigate(`/products/${data.product.id}`) });
+      toast.success(isEdit ? 'Listing updated' : 'Your listing has been published.', { label: 'View', onClick: () => navigate(`/products/${data.product.id}`) });
       navigate('/seller?tab=listings');
     }
   });
@@ -118,8 +118,8 @@ export default function ListingForm() {
 
   const takeFile = (file) => {
     if (!file) return;
-    if (!IMAGE_TYPES.includes(file.type)) return setErrors({ ...errors, image: 'Use a JPEG, PNG or WebP photo' });
-    if (file.size > MAX_IMAGE_BYTES) return setErrors({ ...errors, image: 'Photo must be 5 MB or smaller' });
+    if (!IMAGE_TYPES.includes(file.type)) return setErrors({ ...errors, image: 'Please use a JPEG, PNG or WebP photograph' });
+    if (file.size > MAX_IMAGE_BYTES) return setErrors({ ...errors, image: 'The photograph must be 5 MB or smaller' });
     setErrors({ ...errors, image: undefined });
     setImage({ file, preview: URL.createObjectURL(file), remove: false });
   };
@@ -155,15 +155,15 @@ export default function ListingForm() {
       </Link>
       <div className="mb-8 mt-4">
         <p className="eyebrow mb-2">{isEdit ? 'Edit listing' : 'New listing'}</p>
-        <h1 className="font-display text-4xl font-semibold tracking-tight">{isEdit ? form.name || 'Edit listing' : 'What are you selling?'}</h1>
-        <p className="mt-2 text-sage-600">Buyers see this on the market. Keep your price and stock up to date.</p>
+        <h1 className="font-display text-4xl font-semibold tracking-tight">{isEdit ? form.name || 'Edit listing' : 'Describe your product'}</h1>
+        <p className="mt-2 text-sage-600">Buyers see this information in the market. Please keep your price and stock up to date.</p>
       </div>
 
       {save.isError && <Alert className="mb-6">{save.error.message}</Alert>}
 
       <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_340px] lg:items-start">
         <div className="space-y-6">
-          <Section title="Photo" description="A clear, bright photo of the real product helps buyers trust your listing.">
+          <Section title="Photo" description="A clear, well-lit photograph of the actual product helps buyers trust your listing.">
             <div
               onDragOver={(event) => {
                 event.preventDefault();
@@ -197,7 +197,7 @@ export default function ListingForm() {
                   <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-leaf-600 shadow-card">
                     <ImagePlus className="h-6 w-6" aria-hidden />
                   </span>
-                  <span className="font-semibold text-leaf-950">Drop a photo here or click to choose</span>
+                  <span className="font-semibold text-leaf-950">Drag a photograph here or click to select one</span>
                   <span className="text-sm text-sage-500">JPEG, PNG or WebP · up to 5 MB</span>
                 </button>
               )}
@@ -214,7 +214,7 @@ export default function ListingForm() {
               {(props) => (
                 <Select {...props} value={form.category} onChange={set('category')}>
                   <option value="" disabled>
-                    Choose a category
+                    Please select a category
                   </option>
                   {CATEGORIES.map((c) => (
                     <option key={c.value} value={c.value}>
@@ -232,13 +232,13 @@ export default function ListingForm() {
                   value={form.description}
                   onChange={set('description')}
                   maxLength={3000}
-                  placeholder="What makes it good? When was it harvested? Do you deliver?"
+                  placeholder="Describe its quality, when it was harvested and whether you deliver."
                 />
               )}
             </Field>
           </Section>
 
-          <Section title="Price and stock" description="Set the price for one unit. Buyers order in whole units.">
+          <Section title="Price and stock" description="Set the price for one unit. Buyers order whole units.">
             <div className="grid gap-5 sm:grid-cols-3">
               <Field label="Price" error={errors.price}>
                 {(props) => (
@@ -269,7 +269,7 @@ export default function ListingForm() {
           </Section>
 
           <Section title="Location">
-            <Field label="Town or area" optional hint="Where buyers can collect it, or where you deliver from">
+            <Field label="Town or area" optional hint="Where buyers can collect the product, or where you deliver from">
               {(props) => <Input {...props} value={form.location} onChange={set('location')} maxLength={80} />}
             </Field>
           </Section>
@@ -294,12 +294,12 @@ export default function ListingForm() {
           <Card tone="leaf" className="relative overflow-hidden p-5">
             <Sprig className="pointer-events-none absolute -bottom-10 -right-6 h-36 rotate-[20deg] text-leaf-100" veins={false} />
             <p className="relative flex items-center gap-2 font-semibold text-leaf-900">
-              <Lightbulb className="h-4 w-4" aria-hidden /> Tips for a great listing
+              <Lightbulb className="h-4 w-4" aria-hidden /> Guidance for an effective listing
             </p>
             <ul className="relative mt-3 list-disc space-y-2 pl-4 text-sm text-leaf-900/80 marker:text-leaf-600">
-              <li>Photograph the real product in daylight.</li>
-              <li>Say when it was harvested or made.</li>
-              <li>Keep your stock up to date so buyers can’t order more than you have.</li>
+              <li>Photograph the actual product in daylight.</li>
+              <li>State when it was harvested or made.</li>
+              <li>Keep your stock up to date so that buyers cannot order more than you have.</li>
             </ul>
           </Card>
         </aside>

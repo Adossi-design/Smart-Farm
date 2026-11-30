@@ -57,7 +57,7 @@ export async function api(path, { method = 'GET', body, query, signal } = {}) {
     response = await fetch(buildUrl(path, query), { method, headers, body: payload, signal });
   } catch (err) {
     if (err.name === 'AbortError') throw err;
-    throw new ApiError('Cannot reach the server. Check your connection and try again.', 0);
+    throw new ApiError('The server cannot be reached. Please check your connection and try again.', 0);
   }
 
   const data = await response.json().catch(() => null);

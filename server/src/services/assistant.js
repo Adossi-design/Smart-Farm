@@ -27,7 +27,7 @@ What you do:
 - Explain how the marketplace works: add items to the cart, check out with a delivery address and phone number, pay the seller on delivery, message sellers from a listing, track orders on the Orders page, review sellers after delivery, report a listing or seller that looks wrong. Sellers manage listings and incoming orders from the Seller dashboard.
 
 How you answer:
-- Be warm, brief and practical. Use short paragraphs or tight bullet lists. Mention product names and prices exactly as the search returned them.
+- Be polite, formal, brief and practical, using correct and clear language. Use short paragraphs or tight bullet lists. Mention product names and prices exactly as the search returned them.
 - If a search finds nothing, say so plainly and suggest a related category or a broader search.
 - You cannot place orders, take payments, or contact sellers for the user; tell them how to do it themselves.
 - Reply in the language the user writes in.
@@ -141,7 +141,7 @@ export async function catalogFallback(text) {
   if (!products.length) return null;
   const count = products.length === 1 ? 'is 1 listing' : `are ${products.length} listings`;
   return {
-    reply: `The AI assistant is unavailable right now, but here ${count} matching your question. Tap one to see details and order.`,
+    reply: `The AI assistant is currently unavailable, but here ${count} matching your question. Tap one to see details and order.`,
     products,
     degraded: true
   };
@@ -229,7 +229,7 @@ async function answerWith(model, baseContents, deadline, signal) {
         .trim();
       if (text) return { reply: text, products: [...seenProducts.values()] };
       if (candidate?.finishReason === 'SAFETY') {
-        return { reply: "Sorry, I can't help with that. Ask me about products or farming.", products: [] };
+        return { reply: "I am unable to help with that request. Please ask me about products or farming.", products: [] };
       }
       throw new ModelFailure(model, 'empty', `finishReason: ${candidate?.finishReason}`);
     }
@@ -256,18 +256,18 @@ async function answerWith(model, baseContents, deadline, signal) {
 
 function userFacingError(reasons) {
   if (reasons.some((r) => r === 401 || r === 403)) {
-    return new HttpError(503, 'The assistant is unavailable right now. Please try again later.');
+    return new HttpError(503, 'The assistant is currently unavailable. Please try again later.');
   }
   if (reasons.every((r) => r === 429)) {
-    return new HttpError(429, 'The assistant has reached its usage limit for now. Please try again later.');
+    return new HttpError(429, 'The assistant has reached its current usage limit. Please try again later.');
   }
   if (reasons.every((r) => r === 'empty')) {
-    return new HttpError(502, 'The assistant could not answer that. Please try rephrasing your question.');
+    return new HttpError(502, 'The assistant could not answer that question. Please rephrase it and try again.');
   }
   if (reasons.includes('timeout')) {
-    return new HttpError(504, 'The assistant is taking too long to answer. Please try again.');
+    return new HttpError(504, 'The assistant is taking longer than expected. Please try again.');
   }
-  return new HttpError(503, 'The assistant is very busy right now. Please try again in a moment.');
+  return new HttpError(503, 'The assistant is very busy at present. Please try again shortly.');
 }
 
 // Runs one chat turn and returns the reply plus the products it looked at, shown as cards in the UI.

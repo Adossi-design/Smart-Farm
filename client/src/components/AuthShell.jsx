@@ -40,13 +40,13 @@ export default function AuthShell({ title, subtitle, children, footer }) {
           <p className="font-display text-4xl font-semibold leading-tight">
             Buy and sell food
             <br />
-            <span className="italic text-leaf-300">without a middleman.</span>
+            <span className="italic text-leaf-300">without intermediaries.</span>
           </p>
           <ul className="mt-6 space-y-3 text-leaf-100">
             {[
               [Banknote, 'Pay in cash when your order arrives'],
-              [MessageCircle, 'Talk to the people who grow your food'],
-              [Star, 'Sellers are rated by buyers who ordered from them']
+              [MessageCircle, 'Speak directly with the people who grow your food'],
+              [Star, 'Sellers are rated by buyers who have ordered from them']
             ].map(([Icon, text]) => (
               <li key={text} className="flex items-center gap-3">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">

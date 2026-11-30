@@ -60,11 +60,11 @@ export const UNITS = [
 ];
 
 export const ORDER_STATUS = {
-  pending: { label: 'Awaiting seller', tone: 'amber', description: 'Waiting for the seller to accept your order.' },
-  confirmed: { label: 'Confirmed', tone: 'sky', description: 'The seller accepted and is preparing the order.' },
-  ready: { label: 'Ready', tone: 'violet', description: 'Packed and ready for delivery or pickup.' },
-  delivered: { label: 'Delivered', tone: 'green', description: 'Delivered and paid on delivery.' },
-  cancelled: { label: 'Cancelled', tone: 'stone', description: 'This order was cancelled; stock was returned.' }
+  pending: { label: 'Awaiting seller', tone: 'amber', description: 'Your order is awaiting the seller’s acceptance.' },
+  confirmed: { label: 'Confirmed', tone: 'sky', description: 'The seller has accepted the order and is preparing it.' },
+  ready: { label: 'Ready', tone: 'violet', description: 'The order is packed and ready for delivery or collection.' },
+  delivered: { label: 'Delivered', tone: 'green', description: 'The order has been delivered and paid for.' },
+  cancelled: { label: 'Cancelled', tone: 'stone', description: 'This order was cancelled and the items were returned to stock.' }
 };
 
 export const ORDER_STEPS = ['pending', 'confirmed', 'ready', 'delivered'];
@@ -103,7 +103,7 @@ export const SORTS = [
 export const QUICK_REPLIES = [
   'Is this still available?',
   'Can you deliver to my area?',
-  'What is your best price for a larger order?',
+  'What price can you offer for a larger order?',
   'When was this harvested?'
 ];
 

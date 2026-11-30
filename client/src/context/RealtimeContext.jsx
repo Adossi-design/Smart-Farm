@@ -93,7 +93,7 @@ export function RealtimeProvider({ children }) {
         toast.info(`New order #${payload.orderId} received`, { label: 'View', onClick: () => navigate(`/orders/${payload.orderId}`) });
       }
       if (event === 'order:updated' && payload.buyerId === userId && ['confirmed', 'ready', 'delivered'].includes(payload.status)) {
-        const text = { confirmed: 'was accepted by the seller', ready: 'is ready', delivered: 'was delivered' }[payload.status];
+        const text = { confirmed: 'has been accepted by the seller', ready: 'is ready', delivered: 'has been delivered' }[payload.status];
         toast.info(`Order #${payload.orderId} ${text}`, { label: 'View', onClick: () => navigate(`/orders/${payload.orderId}`) });
       }
     };

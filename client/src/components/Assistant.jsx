@@ -3,6 +3,7 @@ import { RotateCcw, SendHorizontal, Sparkles, X } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAssistantNudge } from '../hooks/useAssistantNudge';
+import { usePhoneSheet } from '../hooks/usePhoneSheet';
 import { api } from '../lib/api';
 import { cx } from '../lib/cx';
 import { formatCFA } from '../lib/format';
@@ -15,7 +16,7 @@ const MAX_HISTORY = 20;
 
 const SUGGESTIONS = [
   'What vegetables are available?',
-  'Find fish under 3 000 CFA',
+  'Show me fish under 3 000 CFA',
   'How do I place an order?',
   'How should I store tomatoes?'
 ];
@@ -76,10 +77,10 @@ function ProductChip({ product, onNavigate }) {
     <Link
       to={`/products/${product.id}`}
       onClick={onNavigate}
-      className="flex w-44 shrink-0 flex-col overflow-hidden rounded-2xl border border-sage-200 bg-white transition hover:-translate-y-0.5 hover:shadow-card"
+      className="flex w-full shrink-0 items-center overflow-hidden rounded-2xl border border-sage-200 bg-white transition hover:shadow-card sm:w-44 sm:flex-col sm:items-stretch sm:hover:-translate-y-0.5"
     >
-      <ProductImage product={product} className="h-24 w-full" iconClassName="h-6 w-6" />
-      <div className="p-2.5">
+      <ProductImage product={product} className="h-[4.5rem] w-24 shrink-0 sm:h-24 sm:w-full" iconClassName="h-6 w-6" />
+      <div className="min-w-0 flex-1 p-2.5">
         <p className="truncate text-sm font-semibold text-leaf-950">{product.name}</p>
         <p className="text-xs font-semibold text-leaf-700">
           {formatCFA(product.price)} <span className="font-normal text-sage-500">/ {product.unit}</span>
@@ -95,13 +96,13 @@ function ProductChip({ product, onNavigate }) {
 
 function Bubble({ from, children }) {
   return from === 'user' ? (
-    <div className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-3xl rounded-br-lg bg-leaf-700 px-4 py-2.5 text-sm text-white">{children}</div>
+    <div className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-3xl rounded-br-lg bg-leaf-700 px-4 py-2.5 text-[15px] text-white sm:text-sm">{children}</div>
   ) : (
     <div className="flex items-end gap-2">
-      <span className="mb-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-leaf-100 text-leaf-700">
+      <span className="mb-0.5 hidden h-7 w-7 shrink-0 items-center justify-center rounded-full bg-leaf-100 text-leaf-700 sm:flex">
         <Sparkles className="h-3.5 w-3.5" aria-hidden />
       </span>
-      <div className="max-w-[85%] rounded-3xl rounded-bl-lg bg-white px-4 py-2.5 text-sm leading-relaxed text-sage-800 shadow-sm ring-1 ring-sage-200/70">
+      <div className="min-w-0 max-w-[92%] break-words rounded-3xl rounded-bl-lg bg-white px-4 py-2.5 text-[15px] leading-relaxed text-sage-800 shadow-sm ring-1 ring-sage-200/70 sm:max-w-[85%] sm:text-sm">
         {children}
       </div>
     </div>
@@ -153,12 +154,15 @@ export default function Assistant({ raised, hideOnPhone }) {
     return () => clearTimeout(timer);
   }, [chat.isPending]);
 
-  useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
-  }, [messages, chat.isPending, slow, open]);
+  const sheetStyle = usePhoneSheet(open);
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
+  }, [messages, chat.isPending, slow, open, sheetStyle?.height]);
+
+  useEffect(() => {
+    // On touch screens the keyboard would cover the chat as soon as it opens, so wait for a tap
+    if (open && window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus();
   }, [open]);
 
   const send = (text) => {
@@ -180,7 +184,7 @@ export default function Assistant({ raised, hideOnPhone }) {
   };
 
   const closeOnSmallScreens = () => {
-    if (window.innerWidth < 640) setOpen(false);
+    if (window.innerWidth < 768) setOpen(false);
   };
 
   if (!open) {
@@ -224,44 +228,45 @@ export default function Assistant({ raised, hideOnPhone }) {
 
   return (
     <section
-      className="fixed inset-x-0 bottom-0 z-50 flex h-[88dvh] animate-sheet-up flex-col overflow-hidden rounded-t-4xl bg-sage-50 shadow-pop sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[min(680px,82vh)] sm:w-[400px] sm:animate-fade-up sm:rounded-4xl sm:border sm:border-sage-200"
+      className="fixed inset-x-0 top-0 z-50 flex h-[100dvh] animate-sheet-up flex-col overflow-hidden bg-sage-50 shadow-pop md:inset-x-auto md:bottom-6 md:right-6 md:top-auto md:h-[min(680px,82vh)] md:w-[400px] md:animate-fade-up md:rounded-4xl md:border md:border-sage-200"
+      style={sheetStyle}
       aria-label="Market assistant"
     >
-      <header className="relative overflow-hidden bg-leaf-900 px-5 pb-5 pt-4 text-white">
+      <header className="relative shrink-0 overflow-hidden bg-leaf-900 py-2.5 pl-4 pr-2 text-white md:pb-5 md:pl-5 md:pr-4 md:pt-4">
         <LeafPattern className="text-white opacity-[0.05]" />
-        <Sprig className="pointer-events-none absolute -right-3 -top-6 h-32 rotate-[25deg] text-leaf-700/60" veins={false} />
+        <Sprig className="pointer-events-none absolute -right-3 -top-6 hidden h-32 rotate-[25deg] text-leaf-700/60 md:block" veins={false} />
         <div className="relative flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-sun-400 text-leaf-950">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-sun-400 text-leaf-950 md:h-10 md:w-10">
             <Sparkles className="h-5 w-5" aria-hidden />
           </span>
-          <div className="flex-1">
-            <h2 className="font-display text-lg font-semibold text-white">Market assistant</h2>
-            <p className="text-xs text-leaf-200">Finds products · answers farming questions</p>
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate font-display text-lg font-semibold leading-tight text-white">Market assistant</h2>
+            <p className="truncate text-xs text-leaf-200">Help with products and farming</p>
           </div>
           {messages.length > 0 && (
-            <button type="button" onClick={reset} className="rounded-full p-2 text-leaf-100 hover:bg-white/10" aria-label="Start a new conversation" title="New conversation">
+            <button type="button" onClick={reset} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-leaf-100 hover:bg-white/10" aria-label="Start a new conversation" title="New conversation">
               <RotateCcw className="h-4 w-4" />
             </button>
           )}
-          <button type="button" onClick={() => setOpen(false)} className="rounded-full p-2 text-leaf-100 hover:bg-white/10" aria-label="Close assistant">
+          <button type="button" onClick={() => setOpen(false)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-leaf-100 hover:bg-white/10" aria-label="Close assistant">
             <X className="h-5 w-5" />
           </button>
         </div>
       </header>
 
-      <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-5" aria-live="polite">
+      <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-4 sm:space-y-4 sm:px-4 sm:py-5" aria-live="polite">
         <Bubble from="assistant">
-          Hello! I can search the market for you, compare prices, or answer questions about produce and farming. What are you looking for?
+          Hello. I can search the market, compare prices and answer questions about produce and farming. How may I assist you?
         </Bubble>
 
         {messages.length === 0 && (
-          <div className="flex flex-wrap gap-2 pl-9">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:pl-9">
             {SUGGESTIONS.map((suggestion) => (
               <button
                 key={suggestion}
                 type="button"
                 onClick={() => send(suggestion)}
-                className="rounded-full border border-leaf-200 bg-white px-3.5 py-2 text-xs font-medium text-leaf-800 transition hover:border-leaf-400 hover:bg-leaf-50"
+                className="rounded-2xl border border-leaf-200 bg-white px-3 py-2.5 text-left text-[13px] font-medium leading-snug text-leaf-800 transition hover:border-leaf-400 hover:bg-leaf-50 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-xs"
               >
                 {suggestion}
               </button>
@@ -283,7 +288,7 @@ export default function Assistant({ raised, hideOnPhone }) {
                 <RichText text={message.content} />
               </Bubble>
               {message.products?.length > 0 && (
-                <div className="scrollbar-none -mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 pl-[3.25rem]">
+                <div className="scrollbar-none flex flex-col gap-2 sm:-mx-4 sm:flex-row sm:gap-2.5 sm:overflow-x-auto sm:px-4 sm:pb-1 sm:pl-[3.25rem]">
                   {message.products.map((product) => (
                     <ProductChip key={product.id} product={product} onNavigate={closeOnSmallScreens} />
                   ))}
@@ -296,7 +301,7 @@ export default function Assistant({ raised, hideOnPhone }) {
         {chat.isPending && (
           <div className="space-y-1.5" role="status">
             <div className="flex items-end gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-leaf-100 text-leaf-700">
+              <span className="hidden h-7 w-7 items-center justify-center rounded-full bg-leaf-100 text-leaf-700 sm:flex">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden />
               </span>
               <div className="flex items-center gap-1 rounded-3xl rounded-bl-lg bg-white px-4 py-3.5 shadow-sm ring-1 ring-sage-200/70">
@@ -306,12 +311,12 @@ export default function Assistant({ raised, hideOnPhone }) {
                 ))}
               </div>
             </div>
-            {slow && <p className="pl-9 text-xs text-sage-500">Still working on it. The AI service can be slow at busy times.</p>}
+            {slow && <p className="text-xs sm:pl-9 text-sage-500">Your request is still being processed. The service may respond slowly during busy periods.</p>}
           </div>
         )}
 
         {chat.isError && (
-          <div className="ml-9 rounded-2xl border border-clay-200 bg-clay-50 px-4 py-3 text-sm text-clay-700">
+          <div className="rounded-2xl border sm:ml-9 border-clay-200 bg-clay-50 px-4 py-3 text-sm text-clay-700">
             {chat.error.message}{' '}
             {chat.error.details?.code !== 'not_configured' && (
               <button type="button" onClick={retry} className="font-semibold underline underline-offset-2">
@@ -327,7 +332,7 @@ export default function Assistant({ raised, hideOnPhone }) {
           event.preventDefault();
           send(input);
         }}
-        className="border-t border-sage-200 bg-white px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3"
+        className="shrink-0 border-t border-sage-200 bg-white px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3"
       >
         <div className="flex items-end gap-2 rounded-[1.75rem] border border-sage-300 bg-sage-50 p-1.5 transition focus-within:border-leaf-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-leaf-500/15">
           <textarea
@@ -342,7 +347,7 @@ export default function Assistant({ raised, hideOnPhone }) {
             }}
             rows={1}
             maxLength={2000}
-            placeholder="Ask about products or farming…"
+            placeholder="Ask about products…"
             className="block h-10 max-h-28 min-w-0 flex-1 resize-none bg-transparent py-2 pl-3 text-base leading-6 text-leaf-950 placeholder:text-sage-500 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 sm:text-[15px]"
             aria-label="Message the assistant"
           />

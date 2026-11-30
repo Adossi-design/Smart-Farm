@@ -44,7 +44,7 @@ export default function LoginPage() {
       subtitle="Sign in to order, sell and chat on Toumaï Market."
       footer={
         <>
-          New to Toumaï?{' '}
+          New to Toumaï Market?{' '}
           <Link to={`/register${next ? `?next=${encodeURIComponent(next)}` : ''}`} className="font-semibold text-leaf-700 hover:underline">
             Create a free account
           </Link>

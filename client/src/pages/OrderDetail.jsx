@@ -44,7 +44,7 @@ function Timeline({ order }) {
             <div className="pt-1">
               <p className={cx('font-semibold', done ? 'text-leaf-950' : 'text-sage-400')}>{ORDER_STATUS[step].label}</p>
               <p className={cx('text-sm', done ? 'text-sage-600' : 'text-sage-400')}>
-                {step === 'cancelled' ? `Cancelled by the ${order.cancelledBy || 'seller'}. Stock was returned.` : ORDER_STATUS[step].description}
+                {step === 'cancelled' ? `Cancelled by the ${order.cancelledBy || 'seller'}. The items were returned to stock.` : ORDER_STATUS[step].description}
               </p>
               {time && <p className="mt-0.5 text-xs font-medium text-sage-500">{formatDateTime(time)}</p>}
             </div>

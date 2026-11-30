@@ -377,7 +377,7 @@ function Reports() {
   return (
     <div className="space-y-4">
       <FilterSelect label="Statuses" value={filters.status} onChange={(status) => setFilters({ status, page: 1 })} options={REPORT_STATUS} />
-      <ListState query={list} empty={filters.status === 'open' ? 'No open reports. All clear!' : 'No reports'}>
+      <ListState query={list} empty={filters.status === 'open' ? 'There are no open reports.' : 'No reports'}>
         <div className="grid gap-4 lg:grid-cols-2">
           {list.data?.items.map((report) => (
             <ReportCard key={report.id} report={report} />
@@ -405,7 +405,7 @@ export default function AdminPage() {
 
   return (
     <div className="container-page py-8 sm:py-10">
-      <PageHeader eyebrow="Admin" title="Keep the market healthy" subtitle="Users, listings, orders and reports across Toumaï Market." />
+      <PageHeader eyebrow="Admin" title="Marketplace administration" subtitle="Manage users, listings, orders and reports across Toumaï Market." />
       <Tabs
         className="mb-8"
         value={tab}
