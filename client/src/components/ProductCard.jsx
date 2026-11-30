@@ -8,8 +8,6 @@ import { cx } from '../lib/cx';
 import ProductImage from './ProductImage';
 import { Badge, Price, Skeleton } from './ui';
 
-const NEW_FOR_MS = 3 * 24 * 60 * 60 * 1000;
-
 /** Round "+" that adds one unit to the cart, then shows how many are in it. */
 function QuickAdd({ product }) {
   const { user } = useAuth();
@@ -55,7 +53,6 @@ function QuickAdd({ product }) {
 export default function ProductCard({ product, showSeller = true, className }) {
   const soldOut = product.stock <= 0;
   const lowStock = !soldOut && product.stock <= 5;
-  const isNew = Date.now() - new Date(product.createdAt).getTime() < NEW_FOR_MS;
 
   return (
     <article className={cx('group relative', className)}>
@@ -70,8 +67,6 @@ export default function ProductCard({ product, showSeller = true, className }) {
               <Badge tone="dark">Sold out</Badge>
             ) : lowStock ? (
               <Badge tone="white">Only {product.stock} left</Badge>
-            ) : isNew ? (
-              <Badge tone="white">New</Badge>
             ) : null}
           </div>
         </div>

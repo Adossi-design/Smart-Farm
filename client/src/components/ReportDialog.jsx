@@ -21,7 +21,7 @@ export default function ReportButton({ targetType, targetId, label = 'Report' })
   const submit = useMutation({
     mutationFn: () => api('/api/reports', { method: 'POST', body: { targetType, targetId, reason, details } }),
     onSuccess: () => {
-      toast.success('Thanks. An admin will review your report.');
+      toast.success('Thank you. An administrator will review your report.');
       setOpen(false);
       setReason('');
       setDetails('');
@@ -53,13 +53,13 @@ export default function ReportButton({ targetType, targetId, label = 'Report' })
               Cancel
             </Button>
             <Button variant="danger" onClick={() => submit.mutate()} disabled={!reason} loading={submit.isPending}>
-              Send report
+              Submit report
             </Button>
           </>
         }
       >
         <div className="space-y-4">
-          <Field label="What is wrong?">
+          <Field label="What is the problem?">
             {(props) => (
               <Select {...props} value={reason} onChange={(e) => setReason(e.target.value)}>
                 <option value="" disabled>
@@ -73,7 +73,7 @@ export default function ReportButton({ targetType, targetId, label = 'Report' })
               </Select>
             )}
           </Field>
-          <Field label="Details" optional hint="What happened? Include dates or order numbers if relevant.">
+          <Field label="Details" optional hint="Please describe what happened, including any relevant dates or order numbers.">
             {(props) => <Textarea {...props} value={details} onChange={(e) => setDetails(e.target.value)} maxLength={1000} />}
           </Field>
           {submit.isError && <Alert>{submit.error.message}</Alert>}

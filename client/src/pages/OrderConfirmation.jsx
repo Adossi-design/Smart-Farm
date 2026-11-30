@@ -13,8 +13,8 @@ export default function OrderConfirmation() {
 
   const total = orders.reduce((sum, order) => sum + order.total, 0);
   const next = [
-    [PackageCheck, 'The seller confirms', 'You get a notification as soon as they accept.'],
-    [MessageCircle, 'Agree on delivery', 'They may call or message you to arrange the details.'],
+    [PackageCheck, 'The seller confirms', 'You will receive a notification as soon as the seller accepts.'],
+    [MessageCircle, 'Agree on delivery', 'The seller may call or send you a message to arrange the details.'],
     [Banknote, 'Pay on delivery', `Have ${formatCFA(total)} ready in cash when it arrives.`]
   ];
 
@@ -70,7 +70,7 @@ export default function OrderConfirmation() {
           Track my orders
         </ButtonLink>
         <ButtonLink to="/" size="lg" variant="secondary">
-          Keep shopping
+          Continue shopping
         </ButtonLink>
       </div>
     </div>

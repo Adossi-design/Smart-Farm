@@ -170,7 +170,7 @@ export default function ProductPage() {
       <div className="container-page py-12">
         {query.error.status === 404 ? (
           <EmptyState title="This listing is no longer available" action={<ButtonLink to="/">Back to the market</ButtonLink>}>
-            The seller may have sold out or removed it.
+            The product may be sold out, or the seller may have removed it.
           </EmptyState>
         ) : (
           <ErrorState error={query.error} onRetry={query.refetch} />
@@ -289,7 +289,7 @@ export default function ProductPage() {
               product.stock <= 0 &&
               user?.role !== 'admin' && (
                 <Button variant="secondary" block size="lg" className="mt-6" onClick={() => startConversation(product.sellerId, product)} loading={opening}>
-                  <MessageCircle className="h-4 w-4" aria-hidden /> Ask when it’s back in stock
+                  <MessageCircle className="h-4 w-4" aria-hidden /> Ask when it will be available
                 </Button>
               )
             )}
@@ -302,7 +302,7 @@ export default function ProductPage() {
           <section className="mt-8">
             <h2 className="font-display text-2xl font-semibold">About this product</h2>
             <p className="mt-3 whitespace-pre-line text-[17px] leading-relaxed text-sage-800">
-              {product.description || 'The seller has not added a description yet. Ask them in chat for details.'}
+              {product.description || 'The seller has not yet added a description. Please use the chat to request details.'}
             </p>
             <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-sage-200 bg-sage-200 text-sm">
               {[
@@ -323,8 +323,8 @@ export default function ProductPage() {
 
           <ul className="mt-6 space-y-3 text-sm">
             {[
-              [Banknote, 'Pay in cash on delivery', 'Nothing is charged online.'],
-              [Truck, 'Delivery arranged with the seller', product.location ? `Available in ${product.location}. Agree on the details in chat.` : 'Agree on the details in chat.']
+              [Banknote, 'Pay in cash on delivery', 'No payment is taken online.'],
+              [Truck, 'Delivery arranged with the seller', product.location ? `Available in ${product.location}. Agree the details through chat.` : 'Agree the details through chat.']
             ].map(([Icon, title, text]) => (
               <li key={title} className="flex gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-leaf-50 text-leaf-700">

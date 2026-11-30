@@ -57,10 +57,10 @@ export function useFreshCart() {
 /** Why checkout is blocked, if it is. */
 export function useCheckoutBlocker(cart) {
   const { user } = useAuth();
-  if (user?.role === 'admin') return 'Admin accounts cannot place orders.';
-  if (cart.problems.size > 0) return 'Remove unavailable items before checking out.';
+  if (user?.role === 'admin') return 'Administrator accounts cannot place orders.';
+  if (cart.problems.size > 0) return 'Please remove unavailable items before checking out.';
   if (user && cart.items.some((item) => item.product.sellerId === user.id)) {
-    return 'Your cart contains your own listing. Remove it to continue.';
+    return 'Your cart contains your own listing. Please remove it to continue.';
   }
   return null;
 }

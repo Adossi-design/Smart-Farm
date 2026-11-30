@@ -128,7 +128,7 @@ export function OrderActions({ order, perspective, size = 'sm', className }) {
           </>
         }
       >
-        <p className="text-sm text-sage-700">Order #{order.id} will be cancelled and its items returned to stock. This can’t be undone.</p>
+        <p className="text-sm text-sage-700">Order #{order.id} will be cancelled and its items will be returned to stock. This action cannot be undone.</p>
       </Modal>
       {reviewing && <ReviewDialog order={order} open={reviewing} onClose={() => setReviewing(false)} />}
     </div>

@@ -136,7 +136,7 @@ function ConversationList({ conversations, activeId, meId }) {
           <ErrorState error={conversations.error} onRetry={conversations.refetch} />
         ) : !conversations.data.length ? (
           <EmptyState icon={MessagesSquare} title="No conversations yet" compact>
-            Open a listing and tap “Ask the seller” to start chatting.
+            Open a listing and select “Chat with the seller” to begin a conversation.
           </EmptyState>
         ) : !shown.length ? (
           <p className="px-4 py-10 text-center text-sm text-sage-500">No conversations match.</p>
@@ -242,7 +242,7 @@ function MessageBubble({ message, mine, first, last, other, onOpenImage, onRetry
         </div>
         {message.failed && (
           <button type="button" onClick={() => onRetry(message)} className="mt-1 flex items-center gap-1 text-xs font-semibold text-clay-600">
-            <AlertCircle className="h-3.5 w-3.5" aria-hidden /> Not sent · Tap to retry
+            <AlertCircle className="h-3.5 w-3.5" aria-hidden /> Not sent · Tap to try again
           </button>
         )}
       </div>
@@ -330,8 +330,8 @@ function Composer({ conversationId, onSend, disabled, product, onRemoveProduct, 
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return toast.error('Send a JPEG, PNG or WebP photo');
-    if (file.size > MAX_IMAGE_BYTES) return toast.error('Photos must be 5 MB or smaller');
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return toast.error('Please send a JPEG, PNG or WebP photograph');
+    if (file.size > MAX_IMAGE_BYTES) return toast.error('Photographs must be 5 MB or smaller');
     setImage({ file, preview: URL.createObjectURL(file) });
   };
 
@@ -349,7 +349,7 @@ function Composer({ conversationId, onSend, disabled, product, onRemoveProduct, 
   if (disabled) {
     return (
       <p className="border-t border-sage-200 bg-white px-4 py-5 text-center text-sm text-sage-500">
-        This account is no longer active, so you can’t reply.
+        This account is no longer active, so replies cannot be sent.
       </p>
     );
   }
@@ -738,7 +738,7 @@ function Thread({ id }) {
                   <SprigPair className="h-16 w-16" />
                   <p className="mt-4 font-display text-lg font-semibold text-leaf-950">Start the conversation</p>
                   <p className="mt-1 max-w-xs text-sm text-sage-600">
-                    Ask {other.name.split(' ')[0]} about freshness, quantities or delivery. Messages are private between you two.
+                    Ask {other.name.split(' ')[0]} about freshness, quantities or delivery. Your messages are private.
                   </p>
                 </div>
               )}
@@ -837,7 +837,7 @@ export default function MessagesPage() {
             <Thread key={activeId} id={activeId} />
           ) : (
             <EmptyState className="m-auto" icon={MessagesSquare} title="Your conversations">
-              Chats with buyers and sellers appear here. Pick one on the left to continue.
+              Your conversations with buyers and sellers appear here. Select one on the left to continue.
             </EmptyState>
           )}
         </section>

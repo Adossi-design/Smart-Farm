@@ -130,7 +130,7 @@ function OpenCartDrawer({ onClose }) {
             </Button>
           }
         >
-          Add fresh products from any seller and check out in one go.
+          Add fresh products from any seller and complete a single checkout.
         </EmptyState>
       ) : (
         <div className="px-5 py-5">

@@ -115,7 +115,7 @@ function NeedsAttention() {
   return (
     <Card className="flex flex-col p-6">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-xl font-semibold">Needs your attention</h2>
+        <h2 className="font-display text-xl font-semibold">Requires your attention</h2>
         {pending.data?.total > 0 && <Badge tone="red">{pending.data.total} new</Badge>}
       </div>
       <div className="mt-4 flex-1">
@@ -129,8 +129,8 @@ function NeedsAttention() {
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-leaf-600 shadow-sm">
               <Check className="h-6 w-6" aria-hidden />
             </span>
-            <p className="mt-3 font-semibold text-leaf-950">You’re all caught up</p>
-            <p className="text-sm text-sage-600">New orders will show up here.</p>
+            <p className="mt-3 font-semibold text-leaf-950">You are up to date</p>
+            <p className="text-sm text-sage-600">New orders will appear here.</p>
           </div>
         ) : (
           <ul className="space-y-3">
@@ -296,7 +296,7 @@ function ListingsTab() {
           </ButtonLink>
         }
       >
-        Add what you sell with a photo, a price and how much you have.
+        Add your products with a photograph, price and available quantity.
       </EmptyState>
     );
   }
@@ -336,7 +336,7 @@ function ListingsTab() {
                 </p>
               </div>
               {removed ? (
-                <p className="w-full text-xs text-sage-500 sm:w-56">An admin removed this listing, so buyers can no longer see it.</p>
+                <p className="w-full text-xs text-sage-500 sm:w-56">An administrator removed this listing, so buyers can no longer see it.</p>
               ) : (
                 <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
                   <StockEditor product={product} />
@@ -402,7 +402,7 @@ export default function SellerDashboard() {
       <PageHeader
         eyebrow="Seller dashboard"
         title={`${greeting()}, ${user.name.split(' ')[0]}`}
-        subtitle="Here’s what’s happening with your shop today."
+        subtitle="Here is an overview of your shop today."
         actions={
           <>
             <ButtonLink to={`/sellers/${user.id}`} variant="secondary">
@@ -417,7 +417,7 @@ export default function SellerDashboard() {
 
       {s ? (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Kpi icon={Inbox} label="New orders" value={s.pendingOrders} hint={s.pendingOrders ? 'Waiting for your answer' : 'All answered'} tone={s.pendingOrders ? 'clay' : 'leaf'} />
+          <Kpi icon={Inbox} label="New orders" value={s.pendingOrders} hint={s.pendingOrders ? 'Awaiting your response' : 'All orders answered'} tone={s.pendingOrders ? 'clay' : 'leaf'} />
           <Kpi icon={Truck} label="In progress" value={s.openOrders} hint="Confirmed or ready" />
           <Kpi icon={Banknote} label="Sales, 30 days" value={formatCompact(monthSales)} hint={`${formatCFA(s.deliveredRevenue)} all time`} />
           <Kpi

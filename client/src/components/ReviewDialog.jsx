@@ -21,7 +21,7 @@ export default function ReviewDialog({ order, open, onClose }) {
       queryClient.invalidateQueries({ queryKey: ['user-reviews', order.sellerId] });
       // Seller ratings appear on product cards too.
       queryClient.invalidateQueries({ queryKey: ['products'] });
-      toast.success('Thanks for your review!');
+      toast.success('Thank you for your review.');
       onClose();
     }
   });
@@ -43,7 +43,7 @@ export default function ReviewDialog({ order, open, onClose }) {
       }
     >
       <div className="space-y-4">
-        <p className="text-sm text-sage-700">How was your order #{order.id}? Your review helps other buyers.</p>
+        <p className="text-sm text-sage-700">How was your order #{order.id}? Your review will help other buyers.</p>
         <div className="flex items-center gap-3">
           <StarInput value={rating} onChange={setRating} />
           <span className="text-sm font-semibold text-leaf-800">{LABELS[rating]}</span>

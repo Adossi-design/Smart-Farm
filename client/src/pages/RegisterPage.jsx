@@ -42,7 +42,7 @@ export default function RegisterPage() {
   return (
     <AuthShell
       title={isSeller ? 'Start selling today' : 'Create your account'}
-      subtitle={isSeller ? 'Reach buyers all over Chad. Listing is free, and buyers pay you in cash on delivery.' : 'All you need is your name, email and a password.'}
+      subtitle={isSeller ? 'Reach buyers throughout Chad. Listing is free, and buyers pay you in cash on delivery.' : 'You only need your name, email address and a password.'}
       footer={
         <>
           Already have an account?{' '}
@@ -60,7 +60,7 @@ export default function RegisterPage() {
         }}
       >
         <fieldset>
-          <legend className="mb-2 text-sm font-semibold text-leaf-950">How will you use Toumaï?</legend>
+          <legend className="mb-2 text-sm font-semibold text-leaf-950">How will you use Toumaï Market?</legend>
           <div className="grid grid-cols-2 gap-3">
             {ROLE_OPTIONS.map(({ value, title, text, icon: Icon }) => {
               const selected = form.role === value;

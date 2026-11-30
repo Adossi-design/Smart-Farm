@@ -58,8 +58,8 @@ export default function CheckoutPage() {
   const submit = (event) => {
     event.preventDefault();
     const nextErrors = {};
-    if (form.deliveryAddress.trim().length < 5) nextErrors.deliveryAddress = 'Enter the address where you want your order delivered';
-    if (form.contactPhone.trim().length < 6) nextErrors.contactPhone = 'Enter a phone number the seller can call';
+    if (form.deliveryAddress.trim().length < 5) nextErrors.deliveryAddress = 'Please enter the delivery address for your order';
+    if (form.contactPhone.trim().length < 6) nextErrors.contactPhone = 'Please enter a telephone number the seller can call';
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) placeOrder.mutate();
   };
@@ -72,23 +72,23 @@ export default function CheckoutPage() {
         <ArrowLeft className="h-4 w-4" aria-hidden /> Back to cart
       </Link>
       <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight">Checkout</h1>
-      <p className="mt-2 text-sage-600">Almost there, {user.name.split(' ')[0]}. Tell the seller where to bring your order.</p>
+      <p className="mt-2 text-sage-600">Nearly complete, {user.name.split(' ')[0]}. Please tell the seller where to deliver your order.</p>
 
       <form onSubmit={submit} className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_400px] lg:items-start" noValidate>
         <div className="space-y-6">
           <StepCard number="1" title="Delivery details">
             <div className="space-y-5">
-              <Field label="Delivery address" error={errors.deliveryAddress} hint="Neighbourhood, street and a landmark help the seller find you.">
+              <Field label="Delivery address" error={errors.deliveryAddress} hint="Include your neighbourhood, street and a landmark to help the seller find you.">
                 {(props) => (
                   <Textarea {...props} rows={3} value={form.deliveryAddress} onChange={set('deliveryAddress')} maxLength={300} placeholder="e.g. Moursal, near the big mosque, blue gate" />
                 )}
               </Field>
-              <Field label="Phone number" error={errors.contactPhone} hint="The seller calls this number to arrange delivery.">
+              <Field label="Phone number" error={errors.contactPhone} hint="The seller will call this number to arrange delivery.">
                 {(props) => <Input {...props} type="tel" autoComplete="tel" value={form.contactPhone} onChange={set('contactPhone')} maxLength={30} />}
               </Field>
               <Field label="Note for the seller" optional>
                 {(props) => (
-                  <Textarea {...props} rows={2} value={form.note} onChange={set('note')} maxLength={500} placeholder="Best time to deliver, gate code…" />
+                  <Textarea {...props} rows={2} value={form.note} onChange={set('note')} maxLength={500} placeholder="Preferred delivery time, gate code and similar details" />
                 )}
               </Field>
             </div>
@@ -101,7 +101,7 @@ export default function CheckoutPage() {
               </span>
               <div className="flex-1">
                 <p className="font-semibold text-leaf-950">Cash on delivery</p>
-                <p className="mt-0.5 text-sm text-leaf-800">Pay each seller when your order arrives. Nothing is charged now.</p>
+                <p className="mt-0.5 text-sm text-leaf-800">Pay each seller when your order arrives. No payment is taken now.</p>
               </div>
               <CheckCircle2 className="h-6 w-6 shrink-0 text-leaf-600" aria-label="Selected" />
             </div>
@@ -169,7 +169,7 @@ export default function CheckoutPage() {
           <Button type="submit" block size="lg" className="mt-5" loading={placeOrder.isPending} disabled={Boolean(blocker)}>
             Place order · {formatCFA(cart.subtotal)}
           </Button>
-          <p className="mt-3 text-center text-xs text-sage-500">By placing your order you agree to pay the seller on delivery.</p>
+          <p className="mt-3 text-center text-xs text-sage-500">By placing this order, you agree to pay the seller on delivery.</p>
         </Card>
       </form>
     </div>

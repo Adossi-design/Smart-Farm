@@ -14,7 +14,7 @@ export default function CartPage() {
     return (
       <div className="container-page py-12">
         <EmptyState icon={ShoppingBasket} title="Your cart is empty" action={<ButtonLink to="/">Browse the market</ButtonLink>}>
-          Add fresh products from any seller and check out in one go.
+          Add fresh products from any seller and complete a single checkout.
         </EmptyState>
       </div>
     );
@@ -43,7 +43,7 @@ export default function CartPage() {
             </div>
             <div className="flex justify-between">
               <dt className="text-sage-600">Delivery</dt>
-              <dd className="text-sage-600">Arranged with each seller</dd>
+              <dd className="text-sage-600">To be arranged with each seller</dd>
             </div>
             <div className="flex items-baseline justify-between border-t border-sage-100 pt-4">
               <dt className="font-semibold text-leaf-950">Total</dt>
@@ -54,14 +54,14 @@ export default function CartPage() {
             <Banknote className="h-5 w-5 shrink-0 text-leaf-600" aria-hidden />
             {sellers > 1
               ? `Your cart becomes ${sellers} orders, one per seller. Pay each seller in cash on delivery.`
-              : 'Pay the seller in cash when your order is delivered.'}
+              : 'Please pay the seller in cash when your order is delivered.'}
           </p>
           {blocker && <Alert className="mt-4">{blocker}</Alert>}
           <Button block size="lg" className="mt-5" disabled={Boolean(blocker)} onClick={() => navigate('/checkout')}>
             Go to checkout
           </Button>
           <Link to="/" className="mt-4 flex items-center justify-center gap-1.5 text-sm font-semibold text-sage-600 hover:text-leaf-800">
-            <ArrowLeft className="h-4 w-4" aria-hidden /> Keep shopping
+            <ArrowLeft className="h-4 w-4" aria-hidden /> Continue shopping
           </Link>
         </Card>
       </div>

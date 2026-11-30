@@ -65,7 +65,7 @@ function PhoneHero({ listingCount }) {
         <h1 className="font-display text-[1.5rem] font-semibold leading-[1.12] tracking-tight text-white">
           Buy fresh food <span className="font-medium italic text-leaf-300">from local producers</span>
         </h1>
-        <p className="mt-2 text-[13px] leading-snug text-leaf-100/85">Pay in cash when your order arrives.</p>
+        <p className="mt-2 text-[13px] leading-snug text-leaf-100/85">Pay in cash upon delivery.</p>
         <ButtonLink to="/?view=all" variant="white" size="sm" className="mt-3.5">
           {listingCount > 0 ? `See all ${formatNumber(listingCount)} listings` : 'See all listings'}
         </ButtonLink>
@@ -119,7 +119,7 @@ function Hero({ listingCount, sellerCount }) {
             <span className="font-medium italic text-leaf-300">directly from local producers.</span>
           </h1>
           <p className="mt-3 max-w-lg text-[15px] leading-relaxed 2xl:max-w-2xl 2xl:text-lg text-leaf-100/85">
-            Farmers, fishers and food producers across Chad list what they have for sale. You can compare prices from your phone, order without going to the market, and pay in cash when your order arrives.
+            Farmers, fishers and food producers across Chad list what they have for sale. Compare prices on your phone, order without visiting the market, and pay in cash when your order arrives.
           </p>
           <HeroSearch />
           <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
@@ -273,9 +273,9 @@ function SellerCard({ seller, className }) {
 
 export function HowItWorks() {
   const steps = [
-    [Search, 'Find fresh food', 'Browse by category, search, or ask the assistant. Every listing shows the price, stock and where it comes from.'],
-    [MessageCircle, 'Order and chat', 'Place your order and agree the delivery details with the seller directly in chat.'],
-    [Banknote, 'Pay on delivery', 'Pay the seller in cash when your order arrives, then rate them to help other buyers.']
+    [Search, 'Find fresh food', 'Browse by category, search, or ask the assistant. Every listing shows the price, available stock and place of origin.'],
+    [MessageCircle, 'Order and communicate', 'Place your order and agree the delivery details directly with the seller through chat.'],
+    [Banknote, 'Pay on delivery', 'Pay the seller in cash when your order arrives, then rate the seller to help other buyers.']
   ];
   return (
     <section id="how-it-works" className="scroll-mt-28">
@@ -305,12 +305,12 @@ export function SellerCta() {
       <div className="grid items-stretch lg:grid-cols-2">
         <div className="relative z-10 px-5 py-7 md:px-12 md:py-12 lg:py-16">
           <p className="eyebrow">For farmers and producers</p>
-          <h2 className="font-display text-2xl font-semibold tracking-tight md:mt-3 md:text-4xl">Sell to buyers all over Chad, not only in your town</h2>
+          <h2 className="font-display text-2xl font-semibold tracking-tight md:mt-3 md:text-4xl">Reach buyers throughout Chad, beyond your own town</h2>
           <ul className="mt-4 space-y-2 text-sm text-sage-800 md:mt-6 md:space-y-3 md:text-base">
             {[
-              'List your products with photos, a price and how much you have',
+              'List your products with photographs, prices and available quantities',
               'Receive orders and chat with buyers in one place',
-              'No fees, and buyers pay you directly on delivery'
+              'No fees are charged, and buyers pay you directly on delivery'
             ].map((point) => (
               <li key={point} className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-leaf-600 text-white">
@@ -492,7 +492,7 @@ function AutoLoad({ results, pauseAfter = Infinity }) {
     <div ref={marker} className="flex justify-center py-8">
       {isFetchNextPageError ? (
         <Button variant="secondary" onClick={() => fetchNextPage()}>
-          Could not load more. Try again
+          More products could not be loaded. Try again
         </Button>
       ) : hasNextPage && paused ? (
         <Button variant="secondary" size="lg" onClick={() => fetchNextPage()} loading={isFetchingNextPage}>
@@ -501,7 +501,7 @@ function AutoLoad({ results, pauseAfter = Infinity }) {
       ) : hasNextPage ? (
         <Spinner />
       ) : (
-        <p className="text-sm text-sage-500">You have seen every listing.</p>
+        <p className="text-sm text-sage-500">You have viewed all listings.</p>
       )}
     </div>
   );
@@ -752,14 +752,14 @@ function ResultsView({ filters, update, clearAll }) {
             ) : !results.isPending && items.length === 0 ? (
               <EmptyState
                 icon={SearchX}
-                title="No products match"
+                title="No matching products found"
                 action={
                   <Button variant="secondary" onClick={clearAll}>
                     Clear filters
                   </Button>
                 }
               >
-                Try a broader search or another category.
+                Please try a broader search or a different category.
               </EmptyState>
             ) : (
               <>

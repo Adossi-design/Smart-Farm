@@ -33,7 +33,7 @@ export function OrderList({ perspective, status, page, onPageChange }) {
         title={status ? `No ${ORDER_STATUS[status].label.toLowerCase()} orders` : 'No orders yet'}
         action={perspective === 'buyer' && !status && <ButtonLink to="/">Browse the market</ButtonLink>}
       >
-        {perspective === 'seller' ? 'New orders from buyers will appear here.' : 'Orders you place will appear here, with live updates.'}
+        {perspective === 'seller' ? 'New orders from buyers will appear here.' : 'Your orders will appear here, with live updates.'}
       </EmptyState>
     );
   }
@@ -64,7 +64,7 @@ export default function OrdersPage() {
 
   return (
     <div className="container-page py-8 sm:py-10">
-      <PageHeader eyebrow="Purchases" title="My orders" subtitle="Follow each order as the seller confirms and delivers it, and rate the seller once it arrives." />
+      <PageHeader eyebrow="Purchases" title="My orders" subtitle="Follow each order as the seller confirms and delivers it, and rate the seller after it arrives." />
       <Tabs tabs={STATUS_TABS} value={status} onChange={(value) => update({ status: value, page: null })} className="mb-6" />
       <OrderList perspective="buyer" status={status || undefined} page={page} onPageChange={(next) => update({ page: next })} />
     </div>

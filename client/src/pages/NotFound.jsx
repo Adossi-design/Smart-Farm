@@ -10,7 +10,7 @@ export default function NotFound() {
         <p className="absolute inset-x-0 bottom-2 font-display text-7xl font-semibold text-leaf-900">404</p>
       </div>
       <h1 className="mt-6 font-display text-3xl font-semibold">Page not found</h1>
-      <p className="mt-2 max-w-sm text-sage-600">The page you’re looking for doesn’t exist or has moved.</p>
+      <p className="mt-2 max-w-sm text-sage-600">The page you requested does not exist or has been moved.</p>
       <ButtonLink to="/" size="lg" className="mt-8">
         Back to the market
       </ButtonLink>

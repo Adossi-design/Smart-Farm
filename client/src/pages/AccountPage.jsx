@@ -29,7 +29,7 @@ function ProfileCard() {
     <Card id="profile" className="scroll-mt-28 p-6 sm:p-8">
       <h2 className="font-display text-2xl font-semibold">Profile</h2>
       <p className="mt-1 text-sm text-sage-600">
-        {user.role === 'seller' ? 'Shown on your public shop page.' : 'Sellers see your name when you order or message them.'}
+        {user.role === 'seller' ? 'This information appears on your public shop page.' : 'Sellers can see your name when you order from them or send them a message.'}
       </p>
       <form
         className="mt-6 space-y-5"
@@ -40,7 +40,7 @@ function ProfileCard() {
       >
         <Field label="Full name">{(props) => <Input {...props} value={form.name} onChange={set('name')} maxLength={80} required minLength={2} />}</Field>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Phone" optional hint={user.role === 'seller' ? 'Shared with buyers after they order' : 'Pre-filled at checkout'}>
+          <Field label="Phone" optional hint={user.role === 'seller' ? 'Shared with buyers after they place an order' : 'Completed automatically at checkout'}>
             {(props) => <Input {...props} type="tel" value={form.phone} onChange={set('phone')} maxLength={30} />}
           </Field>
           <Field label="Town or area" optional>
@@ -48,7 +48,7 @@ function ProfileCard() {
           </Field>
         </div>
         {user.role === 'seller' && (
-          <Field label="About your farm or business" optional hint={`${form.bio.length}/500 · What you grow or make, and how you deliver`}>
+          <Field label="About your farm or business" optional hint={`${form.bio.length}/500 · Describe what you grow or make and how you deliver`}>
             {(props) => <Textarea {...props} value={form.bio} onChange={set('bio')} maxLength={500} rows={4} />}
           </Field>
         )}
@@ -81,7 +81,7 @@ function PasswordCard() {
   return (
     <Card id="password" className="scroll-mt-28 p-6 sm:p-8">
       <h2 className="font-display text-2xl font-semibold">Password</h2>
-      <p className="mt-1 text-sm text-sage-600">Use at least 8 characters. A longer phrase is stronger.</p>
+      <p className="mt-1 text-sm text-sage-600">Use at least 8 characters. A longer phrase is more secure.</p>
       <form
         className="mt-6 space-y-5"
         onSubmit={(event) => {
@@ -98,7 +98,7 @@ function PasswordCard() {
           <Field label="New password">
             {(props) => <PasswordInput {...props} autoComplete="new-password" value={form.newPassword} onChange={set('newPassword')} minLength={8} required />}
           </Field>
-          <Field label="Repeat new password" error={mismatch ? 'Passwords do not match' : undefined}>
+          <Field label="Repeat new password" error={mismatch ? 'The passwords do not match' : undefined}>
             {(props) => <PasswordInput {...props} autoComplete="new-password" value={form.confirm} onChange={set('confirm')} required />}
           </Field>
         </div>
